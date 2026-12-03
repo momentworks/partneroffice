@@ -924,6 +924,87 @@ body.pp-cam-on{overflow:hidden}
 .pp-smile-pop ol{list-style:none;margin:0 0 14px;padding:0;text-align:left;display:grid;gap:8px;}
 .pp-smile-pop li{border:none !important;display:flex;gap:10px;align-items:flex-start;background:#FFF6DA;border-radius:12px;padding:10px 12px;}
 .pp-smile-pop li i{font-style:normal;font-size:22px;line-height:1.2;} .pp-smile-pop li b{display:block;font-size:14px;} .pp-smile-pop li small{display:block;font-size:12px;color:#7A6E66;line-height:1.5;margin-top:2px;}
+/* 대표 정산관리 */
+.pp-btn.sm{padding:6px 10px;font-size:12px;min-height:0;width:auto;}
+.pp-st-sec{font-size:12px;font-weight:800;color:#8A6A2E;margin:14px 2px 6px;letter-spacing:.02em;}
+.pp-st-card{background:#fff;border:1px solid #EAE3D9;border-radius:14px;margin:0 0 8px;overflow:hidden;}
+.pp-st-card.open{border-color:#C9A961;box-shadow:0 2px 10px rgba(201,169,97,.18);}
+.pp-st-row{all:unset;box-sizing:border-box;width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;}
+.pp-st-row b{font-size:15px;} .pp-st-row small{display:block;font-size:11.5px;color:#7A6E66;margin-top:2px;}
+.pp-st-row em{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:#FCE9E4;color:#B4472F;margin-left:4px;vertical-align:2px;}
+.pp-st-row em.soon{background:#EEF2F7;color:#4A5B70;} .pp-st-row em.done{background:#E6F4EA;color:#2E7D4F;}
+.pp-st-row .amt{font-weight:800;font-size:15px;white-space:nowrap;text-align:right;} .pp-st-row .amt i{font-style:normal;font-size:10px;color:#A99;margin-left:6px;}
+.pp-st-det{border-top:1px dashed #EAE3D9;padding:12px 14px 14px;display:grid;gap:10px;}
+.pp-st-arr{background:#F6F8FB;border:1px solid #DCE3EC;border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.pp-st-arr .pp-btn,.pp-st-hint .pp-btn{margin-left:auto;}
+.pp-st-det .ok{color:#2E7D4F;} .pp-st-det .bad{color:#C8553D;}
+.pp-st-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;}
+.pp-st-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5A4E46;}
+.pp-st-form label small{font-weight:500;color:#8A7E76;}
+.pp-st-form label:nth-of-type(5){grid-column:1/-1;}
+.pp-st-form input[type=number],.pp-st-form textarea{font:inherit;font-size:15px;font-weight:600;padding:9px 10px;border:1px solid #DDD3C7;border-radius:10px;background:#FFFDF9;width:100%;box-sizing:border-box;}
+.pp-st-form label.ck{flex-direction:row;align-items:center;gap:6px;color:#C8553D;grid-column:1/-1;}
+.pp-st-hint{grid-column:1/-1;font-size:12px;color:#7A6E66;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.pp-st-doc{overflow-x:auto;border-radius:10px;border:1px solid #EAE3D9;}
+.pp-st-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pp-st-acts .pp-btn{width:100%;justify-content:center;}
+.pp-st-acts .pp-btn.primary{grid-column:1/-1;}
+.pp-st-done{display:flex;align-items:center;justify-content:center;font-weight:800;color:#2E7D4F;font-size:13px;}
+.pp-st-more{display:block;margin:10px auto 0;}
+.pp-sd{background:#fff;color:#1C1719;padding:18px 16px;font-size:12.5px;min-width:300px;}
+.pp-sd.img{padding:34px 36px;font-size:14px;width:640px;box-sizing:border-box;}
+.pp-sd-h{display:flex;align-items:center;gap:10px;border-bottom:2px solid #1C1719;padding-bottom:10px;margin-bottom:8px;}
+.pp-sd-h img{width:46px;height:auto;} .pp-sd-h small{display:block;font-size:9.5px;letter-spacing:.24em;color:#8A6A2E;font-weight:800;} .pp-sd-h b{font-size:20px;letter-spacing:.3em;}
+.pp-sd-h span{margin-left:auto;text-align:right;font-size:10.5px;color:#7A6E66;line-height:1.5;}
+.pp-sd table{width:100%;border-collapse:collapse;}
+.pp-sd-info th{width:72px;text-align:left;font-weight:500;color:#7A6E66;padding:5px 4px;border-bottom:1px solid #EFE8DE;} .pp-sd-info td{padding:5px 4px;border-bottom:1px solid #EFE8DE;}
+.pp-sd-t{font-size:11px;font-weight:800;letter-spacing:.16em;color:#8A6A2E;margin:14px 0 5px;}
+.pp-sd-g th{background:#F6F1EA;font-weight:600;font-size:11px;padding:6px 2px;} .pp-sd-g td{text-align:center;padding:7px 2px;border-bottom:1px solid #EFE8DE;} .pp-sd-g td.over{color:#C8553D;font-weight:800;}
+.pp-sd-l td{padding:7px 4px;border-bottom:1px solid #EFE8DE;} .pp-sd-l td:last-child{text-align:right;white-space:nowrap;}
+.pp-sd-l td small{display:block;font-size:10.5px;color:#8A7E76;} .pp-sd-l tr.add td{color:#8A4A1E;}
+.pp-sd-l tr.sub td{font-weight:800;border-top:1.5px solid #1C1719;} .pp-sd-l tr.tot td{font-weight:800;font-size:1.15em;background:#FBF3E2;border-top:2px solid #1C1719;border-bottom:2px solid #1C1719;padding:10px 4px;}
+.pp-sd-note{margin-top:10px;font-size:11.5px;background:#FAF7F2;border-radius:6px;padding:8px 10px;}
+.pp-sd-sign{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;} .pp-sd-sign b{letter-spacing:.3em;font-size:14px;}
+/* 대표 계약서 작성 */
+.pp-ct-cal{background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:10px 10px 12px;margin:4px 0 12px;}
+.pp-ct-calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;} .pp-ct-calh b{font-size:15px;}
+.pp-ct-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.pp-ct-grid .wd{text-align:center;font-size:11px;font-weight:700;color:#8A7E76;padding:2px 0;} .pp-ct-grid .sun{color:#C8553D;} .pp-ct-grid .sat{color:#3F5F9A;}
+.pp-ct-d{all:unset;box-sizing:border-box;min-height:50px;border-radius:8px;background:#FAF7F2;padding:4px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;}
+.pp-ct-d b{font-size:13px;} .pp-ct-d.sun b{color:#C8553D;} .pp-ct-d.sat b{color:#3F5F9A;} .pp-ct-d.past{opacity:.45;}
+.pp-ct-d.today{box-shadow:inset 0 0 0 1.5px #C9A961;} .pp-ct-d.sel{background:#1C1719;} .pp-ct-d.sel b,.pp-ct-d.sel em{color:#fff !important;}
+.pp-ct-d i{font-style:normal;font-size:10px;font-weight:800;background:#F1E4C8;color:#7A5A1E;border-radius:6px;padding:0 4px;} .pp-ct-d i.hi{background:#C8553D;color:#fff;}
+.pp-ct-d em{font-style:normal;font-size:9px;color:#8A7E76;}
+.pp-ct-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:12px;}
+.pp-ct-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5A4E46;min-width:0;} .pp-ct-form label small{font-weight:500;color:#8A7E76;}
+.pp-ct-form label.w2{grid-column:1/-1;}
+.pp-ct-form input,.pp-ct-form select{font:inherit;font-size:15px;font-weight:600;padding:9px 10px;border:1px solid #DDD3C7;border-radius:10px;background:#FFFDF9;width:100%;box-sizing:border-box;min-width:0;}
+.pp-ct-an{margin-top:12px;}
+.pp-ct-sub{font-size:13.5px;font-weight:800;margin:16px 2px 8px;} .pp-ct-sub small{font-weight:500;color:#8A7E76;margin-left:4px;}
+.pp-ct-hint{font-size:12px;color:#7A6E66;line-height:1.55;margin:6px 2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.pp-ct-hint .bad,.pp-ct-ev .bad{color:#C8553D;}
+.pp-ct-v{border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin:6px 0;}
+.pp-ct-v.ok{background:#E6F4EA;color:#2E6B45;} .pp-ct-v.tight{background:#FFF4D6;color:#8A5A00;} .pp-ct-v.no{background:#FCE9E4;color:#B4472F;}
+.pp-ct-ev{display:flex;gap:10px;background:#fff;border:1px solid #EAE3D9;border-radius:12px;padding:10px 12px;}
+.pp-ct-ev.new{border:1.5px dashed #C9A961;background:#FFFCF3;}
+.pp-ct-ev .t{min-width:64px;} .pp-ct-ev .t b{font-size:16px;display:block;} .pp-ct-ev small{display:block;font-size:11px;color:#8A7E76;}
+.pp-ct-ev .b{flex:1;min-width:0;} .pp-ct-ev .b>b{font-size:14px;}
+.pp-ct-ev .tm{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;font-size:11.5px;color:#5A4E46;align-items:center;}
+.pp-ct-ev .tm span{background:#F1ECE4;border-radius:6px;padding:1px 6px;font-weight:700;} .pp-ct-ev .tm.rec span{background:#E6F4EA;color:#2E6B45;} .pp-ct-ev .tm.rec span.tight{background:#FFF4D6;color:#8A5A00;}
+.pp-ct-ev .nt{font-size:11px;color:#7A6E66;margin-top:3px;}
+.pp-ct-leg{font-size:12px;font-weight:700;color:#5A4E46;padding:5px 0 5px 22px;border-left:2px dotted #C9A961;margin:2px 0 2px 30px;} .pp-ct-leg small{display:block;font-weight:500;color:#8A7E76;}
+.pp-ct-ps{display:grid;gap:5px;}
+.pp-ct-p{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #EAE3D9;border-radius:10px;padding:7px 10px;font-size:12px;}
+.pp-ct-p b{min-width:72px;display:flex;align-items:center;gap:5px;white-space:nowrap;} .pp-ct-p b i{width:8px;height:8px;border-radius:50%;display:inline-block;} .pp-ct-p b small{font-size:10px;color:#8A6A2E;}
+.pp-ct-p span{flex:1;color:#5A4E46;line-height:1.45;} .pp-ct-p.ok span{color:#2E6B45;} .pp-ct-p.tight span{color:#8A5A00;} .pp-ct-p.no span,.pp-ct-p.off span{color:#B4472F;} .pp-ct-p.off{opacity:.7;}
+.pp-ct-list{display:grid;gap:5px;}
+.pp-ct-row{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #EAE3D9;border-radius:10px;padding:8px 10px;cursor:pointer;font-size:12.5px;}
+.pp-ct-row.sel{border-color:#1C1719;} .pp-ct-row small{display:block;font-size:11px;color:#8A7E76;}
+.pp-ct-row .d{min-width:86px;font-weight:800;} .pp-ct-row .v{flex:1;min-width:0;font-weight:700;} .pp-ct-row .o{font-size:11px;font-weight:800;color:#2E6B45;white-space:nowrap;} .pp-ct-row .o.bad{color:#B4472F;}
+.pp-ct-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;} .pp-ct-acts .pp-btn{width:100%;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box;}
+.pp-ct-frame{border:1px solid #EAE3D9;border-radius:14px;overflow:hidden;background:#fff;margin:6px 0;} .pp-ct-frame iframe{display:block;width:100%;height:82vh;min-height:560px;border:0;}
+.pp-ct-tabs{display:flex;gap:6px;margin-bottom:6px;} .pp-ct-tabs button{flex:1;border:1px solid #DDD3C7;background:#fff;border-radius:10px;padding:8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;} .pp-ct-tabs button.on{background:#1C1719;color:#fff;border-color:#1C1719;}
+.pp-ct-msg{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;line-height:1.6;padding:10px 12px;border:1px solid #DDD3C7;border-radius:12px;background:#FFFDF9;resize:vertical;}
 /* ===== 대시보드 ===== */
 .pp-ev-list,.pp-ev-detail,.pp-ev-head,.pp-ev-tip,.pp-ev-row,.pp-d-next,.pp-d-today,.pp-d-grid button,.pp-d-day,.pp-d-pay,.pp-d-notices button,.pp-d-quick button,.pp-d-sec{color:var(--pp-ink,#241F22)}
 .pp-ev-detail .pp-meta>div{color:var(--pp-ink,#241F22)}
@@ -1251,7 +1332,7 @@ function buildPartnerView(records, db, code, todayStr){
   var manager = !!member.allView;   // 전체 일정 관리자 계정: 배정과 관계없이 모든 예식을 봄 (보기 전용)
   var ids = Object.keys(assignments), cutoff = '';
   if(manager){
-    if(todayStr){ var cd = new Date(todayStr+'T00:00:00Z'); cd.setUTCDate(cd.getUTCDate()-60); cutoff = cd.toISOString().slice(0,10); }
+    if(todayStr){ var cd = new Date(todayStr+'T00:00:00Z'); cd.setUTCDate(cd.getUTCDate()-(member.allPast ? 400 : 60)); cutoff = cd.toISOString().slice(0,10); }   // 대표 「전체 일정(완료 예식)」: 지난 400일
     var seenIds = {}, seenK = {};
     ids.forEach(function(x){ seenIds[x] = 1; var ax = assignments[x] || {}, rx = byId[x] || (ax.key ? byKey[ax.key] : null); if(rx) seenK[keyOf(rx)] = 1; });
     (records||[]).forEach(function(r){ if(r && r.id && r.type==='contract' && !seenIds[r.id] && !seenK[keyOf(r)]){ ids.push(r.id); seenIds[r.id] = 1; seenK[keyOf(r)] = 1; } });
@@ -1338,7 +1419,7 @@ function buildPartnerView(records, db, code, todayStr){
   var allEvents = null;
   if(!member.allView && (member.kind==='owner' || member.title==='대표')){
     var db2 = {}; Object.keys(db).forEach(function(k){ db2[k] = db[k]; });
-    db2.members = members.map(function(m){ if(m.id!==member.id) return m; var c = {}; Object.keys(m).forEach(function(k){ c[k] = m[k]; }); c.allView = true; return c; });
+    db2.members = members.map(function(m){ if(m.id!==member.id) return m; var c = {}; Object.keys(m).forEach(function(k){ c[k] = m[k]; }); c.allView = true; c.allPast = true; return c; });
     var v2 = buildPartnerView(records, db2, code, todayStr);
     if(v2 && v2.ok) allEvents = v2.events;
     // 대표: 파트너스오피스에서 배정할 수 있는 인원 (휴무일 포함)
@@ -1364,7 +1445,7 @@ function buildPartnerView(records, db, code, todayStr){
     owners: members.filter(function(m){ return m.active!==false && (m.kind==='owner' || m.title==='대표'); }).map(function(m){ return {name: m.name, phone: m.phone||''}; }),
     reportPhone: (db.settings && db.settings.reportPhone) || '010-5730-0614', // 대표 전화
     availability: (db.availability||{})[member.id] || {},
-    settings: {minWage: settings.minWage, availabilityLockDays: settings.availabilityLockDays, workMinutes: settings.workMinutes, callOffset: settings.callOffset, responseHours: settings.responseHours},
+    settings: {minWage: settings.minWage, availabilityLockDays: settings.availabilityLockDays, workMinutes: settings.workMinutes, callOffset: settings.callOffset, bufferMinutes: settings.bufferMinutes, slotsByProduct: settings.slotsByProduct, responseHours: settings.responseHours},
     generatedAt: new Date().toISOString()
   };
 }
@@ -1734,7 +1815,8 @@ function buildCustomerView(records, db, code, todayStr, withFile){
   var over = (actual!==null && gBase) ? Math.max(0, actual-gBase) : 0;
   var surOverride = pick('guestSurcharge'); surOverride = (surOverride===null||surOverride===undefined||surOverride==='') ? null : n(surOverride);
   var sur = surOverride!==null ? surOverride : (over ? Math.ceil(over/unitN)*price : 0);
-  var gsd = pick('guestScaleRemoved') ? 0 : n(pick('guestScaleDiscount'));
+  var gsMax = ({'한측': 100, '양측': 200})[String(r.productType || '').trim()] || 0;   // 하객규모할인: 한측 100명 · 양측 200명 이하만 (초과 시 제외)
+  var gsd = (pick('guestScaleRemoved') || (gsMax && actual !== null && actual > gsMax)) ? 0 : n(pick('guestScaleDiscount'));
   var base = n(r.baseAmount), eb = r.earlyBird!=='O' ? 0 : String(r.contractDate||'') >= '2026-09-01' ? (String(r.productType||'').trim()==='양측' ? 50000 : 30000) : (n(r.earlyBirdDiscount)||20000);
   var pd = (r.partnerCode && String(r.partnerCode).trim() && String(r.partnerCode).trim()!=='-') ? n(r.partnerDiscount) : 0;
   var rd = discountCnt * UNIT, revC = n(r.reviewDiscountContract), deposit = n(r.deposit), travel = n(r.travelFee);
@@ -2010,7 +2092,7 @@ const PartnerPortal = (function(){
   let allMode = false; // 대표 계정의 「전체 일정」 화면을 그리는 동안 true (보기 전용 표시)
   const MGR = () => allMode || !!(view && view.member && view.member.allView);
   const MGR_TABS = [['home','홈'],['schedule','전체 일정'],['done','완료 예식'],['arrange','축의대 내역정리'],['notice','공지']];
-  const tabsNow = () => (view && view.member && view.member.allView) ? MGR_TABS : (view && Array.isArray(view.allEvents) ? TABS.concat([['day','고객 안내'],['all','전체 일정']]) : TABS);
+  const tabsNow = () => (view && view.member && view.member.allView) ? MGR_TABS : (view && Array.isArray(view.allEvents) ? TABS.concat([['day','고객 안내'],['all','전체 일정'],['alldone','전체 일정(완료 예식)'],['settle','정산관리'],['contract','계약서 작성']]) : TABS);
   const e = s => (s===undefined||s===null) ? '' : String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = n => (Number(n)||0).toLocaleString('ko-KR')+'원';
   const dstr = dt => dt.getFullYear()+'-'+pd(dt.getMonth()+1)+'-'+pd(dt.getDate());
@@ -3686,7 +3768,8 @@ const PartnerPortal = (function(){
   function hmMin(s){ const m=/^(\d{1,2}):(\d{2})/.exec(String(s||'')); return m ? (+m[1])*60+(+m[2]) : null; }
   function nowMin(){ const n=new Date(); return n.getHours()*60+n.getMinutes(); }
   // 끝난 예식: 지난 날짜 또는 오늘 종료 예상 시각이 지난 예식
-  function isDone(ev){ const t=today(); if(ev.date<t) return true; if(ev.date>t) return false; const end=hmMin(ev.endTime); return end!==null && nowMin() > end; }
+  function isDone(ev){ const t=today(); if(ev.date<t) return true; if(ev.date>t || allMode) return false;   // 대표 「전체 일정」: 날짜가 지나야 완료 (당일 예식은 하루 종일 표시)
+    const end=hmMin(ev.endTime); return end!==null && nowMin() > end; }
   function activeEvents(){ return view.events.filter(ev=> !isDone(ev)).sort(byTime); }
   function doneEvents(){ return view.events.filter(isDone).sort((a,b)=> byTime(b,a)); }
   function openEvent(rid){
@@ -3812,8 +3895,461 @@ const PartnerPortal = (function(){
         ${genderPanelHTML()}
         <p class="pp-ev-tip">예식을 누르면 배정 인원 · 확정 여부 · 연락처와 <b>축의대 설정서 전체 내용</b>이 펼쳐져요. 아래 「파트너 배정」에서 자리별로 바로 바꿀 수 있어요.</p>
         ${act.length? `<div class="pp-ev-list">${monthGroups(act, false)}</div>` : '<div class="pp-empty">예정된 예식이 없어요</div>'}
-        ${past.length? `<details class="pp-all-past"><summary>지난 예식 ${Math.min(past.length, 60)}건 보기</summary><div class="pp-ev-list">${monthGroups(past.slice(0,60), true)}</div></details>`:''}`;
+        ${past.length? `<button class="pp-btn sm pp-st-more" data-pp="tab" data-v="alldone">✅ 전체 일정(완료 예식) ${past.length}건 보기</button>`:''}`;
     } finally { view.events = mine; allMode = false; }
+  }
+  /* 대표 계정 전용: 전체 일정(완료 예식) — 지난 예식 전체 (최근 순) */
+  function allDoneHTML(){
+    const mine = view.events; allMode = true; view.events = view.allEvents || [];
+    try{
+      const list = doneEvents(), y = today().slice(0,4), m = today().slice(0,7);
+      if(!list.length) return '<div class="pp-ev-head"><div><b>전체 일정(완료 예식)</b></div></div><div class="pp-empty">아직 완료된 예식이 없어요</div>';
+      return `<div class="pp-ev-head"><div><b>전체 일정(완료 예식)</b> <small>대표 전용 · 끝난 모든 예식 · 최근 순 (지난 1년)</small></div></div>
+        <div class="pp-stats">
+          <div class="pp-stat"><span>완료 예식</span><b>${list.length}건</b></div>
+          <div class="pp-stat"><span>${y}년</span><b>${list.filter(ev=> ev.date.slice(0,4)===y).length}건</b></div>
+          <div class="pp-stat"><span>이번 달</span><b>${list.filter(ev=> ev.date.slice(0,7)===m).length}건</b></div>
+        </div>
+        <p class="pp-ev-tip">예식을 누르면 그날 배정 인원 · 연락처와 <b>축의대 설정서 전체 내용</b>이 펼쳐져요.</p>
+        <div class="pp-ev-list">${monthGroups(list, true)}</div>`;
+    } finally { view.events = mine; allMode = false; }
+  }
+
+  /* ===== 대표 전용: 계약서 작성 (캘린더 · 계약 현황 · 새 예식 배정 가능 여부 · 동선 · 계약서 작성 · 고객 안내) ===== */
+  const CONTRACT_URL = 'https://momentworks.github.io/contract/';
+  let ctMonth = null, ctListAll = false, ctFrame = false, ctMsgMode = 'done', ctMsgEdit = null, ctPlanErr = '', ctPlanBusy = false;
+  const ctForm = {date:'', time:'', venue:'', region:'', product:'한측', client:''};
+  const ctLegs = {};   // '출발예식장>도착예식장' → 이동 정보
+  const ctW = ['일','월','화','수','목','금','토'];
+  const ctHm = m=> m===null||m===undefined ? '' : String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%1440)+1440)%1440%60).padStart(2,'0');
+  const ctDs = d=> d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const ctDay = ds=>{ const d = new Date(ds+'T00:00:00'); return isNaN(d) ? ds : `${d.getMonth()+1}월 ${d.getDate()}일(${ctW[d.getDay()]})`; };
+  const ctVKey = (v, r)=> String(r||'').trim()+'|'+String(v||'').replace(/\s+/g,'');
+  function ctAll(){ return (view.allEvents||[]).filter(ev=> ev && ev.date); }
+  function ctSet(){ const s = view.settings||{}; return {call: Number(s.callOffset)||90, work: Number(s.workMinutes)||180, buf: s.bufferMinutes===undefined ? 30 : Number(s.bufferMinutes)||0, slots: Object.assign({'양측':4,'한측':2,'통합':2}, s.slotsByProduct||{})}; }
+  /* 그날 예식 목록 (새 예식 포함) — 시간 순 */
+  function ctDayEvents(){
+    const S = ctSet(), d = ctForm.date; if(!d) return [];
+    const list = ctAll().filter(ev=> ev.date===d).map(ev=>{ const c = hmMin(ev.callTime), en = hmMin(ev.endTime);
+      return {id: ev.recordId, isNew:false, venueName: ev.venueName, hallName: ev.hallName, region: ev.region, productType: ev.productType, clientName: ev.clientName, weddingTime: ev.weddingTime,
+        call: c, end: en, need: ev.need||0, team: (ev.slots||[]).filter(s=> s.memberId).map(s=> s.memberId), open: ev.open||0}; });
+    const wt = hmMin(ctForm.time);
+    if(wt!==null){ list.push({id:'__new', isNew:true, venueName: ctForm.venue.trim(), hallName:'', region: ctForm.region.trim(), productType: ctForm.product, clientName: ctForm.client.trim() || '새 계약', weddingTime: ctForm.time,
+      call: wt - S.call, end: wt - S.call + S.work, need: S.slots[ctForm.product]||2, team: [], open: S.slots[ctForm.product]||2}); }
+    return list.sort((a,b)=> (a.call===null?9999:a.call) - (b.call===null?9999:b.call));
+  }
+  function ctLeg(a, b){
+    if(!a.venueName || !b.venueName) return null;
+    if(a.venueName.replace(/\s+/g,'')===b.venueName.replace(/\s+/g,'')) return {sameVenue:true, min:0};
+    const L = ctLegs[ctVKey(a.venueName, a.region)+'>'+ctVKey(b.venueName, b.region)]; if(!L) return null;
+    if(L.error) return {error: L.error};
+    const t = L.transit && L.transit.min, c = L.car && L.car.min;
+    return {min: (t!=null && c!=null) ? Math.min(t, c) : (t!=null ? t : c), transit: t, car: c, est: !!((L.transit||{}).est && (L.car||{}).est)};
+  }
+  /* 파트너 p가 이미 맡은 예식들(busy)과 예식 x를 같이 할 수 있는지 — 앞 예식 종료 + 이동 ≤ 다음 예식 출근 */
+  function ctFits(busy, x){
+    const S = ctSet(); let worst = null, notes = [];
+    for(const y of busy){
+      if(y.call===null || x.call===null) return {ok:false, why:'시간 정보 없음'};
+      const [A, B] = y.call <= x.call ? [y, x] : [x, y];
+      const lg = ctLeg(A, B);
+      if(A.end > B.call && !(lg && lg.sameVenue && A.end - B.call <= 0)){ if(!(lg && lg.sameVenue)) return {ok:false, why:`${ctHm(A.call)} 예식과 시간이 겹쳐요 (종료 ${ctHm(A.end)} > 출근 ${ctHm(B.call)})`}; }
+      const mv = lg ? (lg.error ? null : lg.min) : null;
+      if(mv===null) { notes.push(`${A.venueName||'예식장'} → ${B.venueName||'예식장'} 이동시간 미확인`); const slack0 = B.call - A.end; if(slack0 < 0) return {ok:false, why:'시간이 겹쳐요'}; worst = worst===null ? slack0 : Math.min(worst, slack0); continue; }
+      const slack = B.call - (A.end + mv);
+      if(slack < 0) return {ok:false, why:`${ctHm(A.end)} 종료 → 이동 ${mv}분 → ${ctHm(A.end+mv)} 도착 (출근 ${ctHm(B.call)}보다 ${-slack}분 늦음)`};
+      worst = worst===null ? slack : Math.min(worst, slack);
+      notes.push(`${lg.sameVenue ? '같은 예식장' : `${ctHm(A.end)} 종료 → 이동 ${mv}분${lg.est?'(추정)':''} → ${ctHm(A.end+mv)} 도착`} · 여유 ${slack}분`);
+    }
+    return {ok:true, slack: worst, tight: worst!==null && worst < S.buf, notes};
+  }
+  /* 하루 배정 추천: 기존 배정은 그대로 두고, 빈 자리(새 예식 포함)를 시간 순으로 채움 — 그날 일정 없는 파트너 먼저 · 모자라면 앞뒤 예식과 이어서 가능한 파트너 */
+  function ctPlan(){
+    const evs = ctDayEvents(), d = ctForm.date, people = (view.assignables||[]);
+    const busy = {}; people.forEach(m=> busy[m.id] = []);
+    evs.forEach(x=> x.team.forEach(id=>{ (busy[id] = busy[id] || []).push(x); }));
+    const off = id=> ((people.find(m=> m.id===id)||{}).off||[]).indexOf(d) >= 0;
+    const picks = {};
+    evs.forEach(x=>{
+      picks[x.id] = [];
+      for(let k=0; k<x.open; k++){
+        const cand = people.filter(m=> !off(m.id) && x.team.indexOf(m.id)<0 && picks[x.id].every(p=> p.id!==m.id)).map(m=>{ const f = ctFits(busy[m.id]||[], x); return {m, f, free: !(busy[m.id]||[]).length}; }).filter(c=> c.f.ok);
+        cand.sort((a,b)=> (b.free - a.free) || ((a.f.tight?1:0) - (b.f.tight?1:0)) || ((b.m.owner?1:0) - (a.m.owner?1:0)) || ((b.f.slack||0) - (a.f.slack||0)));
+        const c = cand[0]; if(!c) break;
+        picks[x.id].push({id: c.m.id, name: c.m.name, free: c.free, tight: c.f.tight, notes: c.f.notes});
+        (busy[c.m.id] = busy[c.m.id] || []).push(x);
+      }
+    });
+    return {evs, picks};
+  }
+  function ctPartnersHTML(evs){
+    const d = ctForm.date, people = view.assignables||[], nw = evs.find(x=> x.isNew);
+    if(!people.length) return '';
+    const rows = people.map(m=>{
+      const mine = evs.filter(x=> !x.isNew && x.team.indexOf(m.id)>=0), isOff = (m.off||[]).indexOf(d)>=0;
+      let st, cls;
+      if(isOff){ st = '휴무'; cls = 'off'; }
+      else if(!mine.length){ st = '당일 일정 없음 · 가능'; cls = 'ok'; }
+      else if(!nw){ st = mine.map(x=> `${ctHm(x.call)}~${ctHm(x.end)} ${e(x.venueName)}`).join(' / '); cls = 'busy'; }
+      else { const f = ctFits(mine, nw); st = mine.map(x=> `${ctHm(x.call)}~${ctHm(x.end)} ${e(x.venueName)}`).join(' / ') + ' → ' + (f.ok ? (f.tight ? `⚠️ 이어서 가능하지만 빠듯 (${e(f.notes.join(' · '))})` : `이어서 가능 (${e(f.notes.join(' · '))})`) : `❌ ${e(f.why)}`); cls = f.ok ? (f.tight ? 'tight' : 'ok') : 'no'; }
+      return `<div class="pp-ct-p ${cls}"><b><i style="background:${e(m.color||'#7A2E3A')}"></i>${e(m.name)}${m.owner?' <small>대표</small>':''}</b><span>${st}</span></div>`;
+    }).join('');
+    return `<div class="pp-ct-sub">👥 파트너 일정 <small>${e(ctDay(d))} 기준</small></div><div class="pp-ct-ps">${rows}</div>`;
+  }
+  function ctAnalysisHTML(){
+    if(!ctForm.date) return '<div class="pp-ct-hint">달력에서 날짜를 누르거나 예식일을 입력하면 그날 예정된 계약과 파트너 일정 · 동선을 알려드려요.</div>';
+    const S = ctSet(), {evs, picks} = ctPlan(), nw = evs.find(x=> x.isNew), exist = evs.filter(x=> !x.isNew);
+    const legsReady = !nw || !nw.venueName || exist.every(x=> !x.venueName || ctLeg(x, nw) || ctLeg(nw, x));
+    let verdict = '';
+    if(nw){
+      const p = picks[nw.id]||[], short = nw.need - p.length, tight = p.some(x=> x.tight), shortOther = exist.reduce((n,x)=> n + Math.max(0, x.open - (picks[x.id]||[]).length), 0);
+      verdict = short>0 ? `<div class="pp-ct-v no">❌ 인원 부족 — 새 예식에 ${short}명이 모자라요 (필요 ${nw.need}명 · 가능 ${p.length}명)</div>`
+        : tight ? `<div class="pp-ct-v tight">⚠️ 진행 가능 · 일부 파트너는 앞뒤 예식 사이 여유가 ${S.buf}분보다 적어요</div>`
+        : `<div class="pp-ct-v ok">✅ 진행 가능 — 필요 ${nw.need}명 모두 배정할 수 있어요</div>`;
+      if(shortOther) verdict += `<div class="pp-ct-v tight">⚠️ 그날 기존 예식에도 빈 자리 ${shortOther}개가 남아요</div>`;
+      if(!nw.venueName) verdict += '<div class="pp-ct-hint">예식장을 입력하면 앞뒤 예식과의 이동시간까지 계산해요.</div>';
+      else if(!legsReady) verdict += `<div class="pp-ct-hint">${ctPlanBusy? '🚗 예식장 사이 이동시간 계산 중…' : `<button class="pp-btn sm" data-pp="ctLegs">📍 예식장 사이 동선 계산</button>`}${ctPlanErr? ' <span class="bad">'+e(ctPlanErr)+'</span>':''}</div>`;
+    }
+    const evHTML = evs.length ? evs.map((x, i)=>{
+      const nx = evs[i+1], lg = nx ? ctLeg(x, nx) : null, pk = picks[x.id]||[];
+      const teamN = x.team.map(id=> ((view.assignables||[]).find(m=> m.id===id)||{}).name || '배정됨');
+      return `<div class="pp-ct-ev${x.isNew?' new':''}">
+        <div class="t"><b>${e(x.weddingTime||'--:--')}</b><small>출근 ${ctHm(x.call)} · 종료 ${ctHm(x.end)}</small></div>
+        <div class="b"><b>${x.isNew?'🆕 ':''}${e(x.venueName||'예식장 미입력')} ${e(x.hallName||'')}</b><small>${e(x.productType||'')} · ${e(x.clientName||'')} · 필요 ${x.need}명</small>
+          ${teamN.length? `<div class="tm">배정: ${teamN.map(n=> `<span>${e(n)}</span>`).join('')}</div>`:''}
+          ${pk.length? `<div class="tm rec">추천: ${pk.map(p=> `<span class="${p.tight?'tight':''}" title="${e((p.notes||[]).join(' · '))}">${e(p.name)}${p.free?'':' ↪'}</span>`).join('')}</div>${pk.filter(p=> !p.free).map(p=> `<div class="nt">↪ ${e(p.name)}: ${e(p.notes.join(' · '))}</div>`).join('')}`:''}
+          ${x.open - pk.length > 0 ? `<div class="nt bad">빈 자리 ${x.open - pk.length}개 — 가능한 파트너가 없어요</div>`:''}
+        </div></div>
+        ${nx ? `<div class="pp-ct-leg">${lg ? (lg.sameVenue ? '같은 예식장' : lg.error ? '이동시간 계산 실패' : `🚇 ${lg.transit!=null? lg.transit+'분':'-'} · 🚗 ${lg.car!=null? lg.car+'분':'-'}${lg.est?' (추정)':''}`) : '↓'} <small>${ctHm(x.end)} 종료 → 다음 출근 ${ctHm(nx.call)} (${nx.call - x.end}분)</small></div>`:''}`;
+    }).join('') : '<div class="pp-ct-hint">이날은 예정된 예식이 없어요 — 파트너 모두 가능해요.</div>';
+    return `<div class="pp-ct-sub">📅 ${e(ctDay(ctForm.date))} 예정 예식 <small>${exist.length}건${nw?' + 새 계약':''}</small></div>${verdict}<div class="pp-ct-evs">${evHTML}</div>${ctPartnersHTML(evs)}
+      <p class="pp-ct-hint">참고지표예요 · 출근 = 예식 ${S.call}분 전, 근무 ${S.work}분, 이동은 대중교통 · 자동차 중 빠른 쪽, 여유 ${S.buf}분 미만은 ⚠️ 빠듯으로 표시해요. ↪ 표시는 앞뒤 예식을 이어서 하는 파트너예요.</p>`;
+  }
+  function ctCalHTML(){
+    const t = today(); if(!ctMonth) ctMonth = (ctForm.date || t).slice(0,7);
+    const [y, mo] = ctMonth.split('-').map(Number), first = new Date(y, mo-1, 1), days = new Date(y, mo, 0).getDate(), cnt = {};
+    ctAll().forEach(ev=>{ if(ev.date.slice(0,7)===ctMonth) cnt[ev.date] = (cnt[ev.date]||0) + 1; });
+    const offN = d=> (view.assignables||[]).filter(m=> (m.off||[]).indexOf(d)>=0).length;
+    let cells = ''; for(let i=0;i<first.getDay();i++) cells += '<span></span>';
+    for(let dd=1; dd<=days; dd++){ const ds = ctDs(new Date(y, mo-1, dd)), n = cnt[ds]||0, w = new Date(y, mo-1, dd).getDay(), of = offN(ds);
+      cells += `<button class="pp-ct-d${ds===ctForm.date?' sel':''}${ds===t?' today':''}${ds<t?' past':''}${w===0?' sun':w===6?' sat':''}" data-pp="ctDay" data-v="${ds}"><b>${dd}</b>${n? `<i class="n${n>=3?' hi':''}">${n}건</i>`:''}${of? `<em>휴무 ${of}</em>`:''}</button>`; }
+    return `<div class="pp-ct-cal"><div class="pp-ct-calh"><button class="pp-btn sm" data-pp="ctMon" data-v="-1">‹</button><b>${y}년 ${mo}월</b><button class="pp-btn sm" data-pp="ctMon" data-v="1">›</button></div>
+      <div class="pp-ct-grid">${ctW.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}${cells}</div></div>`;
+  }
+  function ctListHTML(){
+    const t = today(), up = ctAll().filter(ev=> ev.date>=t).sort((a,b)=> (a.date+(a.weddingTime||'')).localeCompare(b.date+(b.weddingTime||'')));
+    const shown = ctListAll ? up : up.slice(0, 12);
+    return `<div class="pp-ct-sub">📋 현재 계약 <small>예정 ${up.length}건</small></div>
+      <div class="pp-ct-list">${shown.map(ev=> `<button class="pp-ct-row${ev.date===ctForm.date?' sel':''}" data-pp="ctDay" data-v="${e(ev.date)}"><span class="d">${e(ctDay(ev.date))}<small>${e(ev.weddingTime||'')}</small></span><span class="v">${e(ev.venueName)} ${e(ev.hallName||'')}<small>${e(ev.productType||'')} · ${e(ev.clientName||'')}</small></span><span class="o ${ev.open?'bad':''}">${ev.open? '빈 자리 '+ev.open : '배정 완료'}</span></button>`).join('') || '<div class="pp-ct-hint">예정된 계약이 없어요</div>'}</div>
+      ${up.length>12? `<button class="pp-btn sm pp-st-more" data-pp="ctListAll">${ctListAll?'접기':'전체 '+up.length+'건 보기'}</button>`:''}`;
+  }
+  function ctMessage(){
+    if(ctMsgEdit!==null) return ctMsgEdit;
+    const nm = ctForm.client.trim(), when = ctForm.date ? ctDay(ctForm.date) + (ctForm.time? ' '+ctForm.time : '') : '', vn = ctForm.venue.trim();
+    const L = ctMsgMode==='link'
+      ? ['💌 모먼트웍스 계약서 작성 안내','',`${nm? nm+'님, ':''}모먼트웍스 축의대 대행 서비스를 선택해주셔서 감사합니다.💛`,'','아래 링크에서 계약서를 작성해주시면 예식 일정이 확정됩니다.','',
+         `✔️ 계약서 작성: ${CONTRACT_URL}`, when? `✔️ 예식일시: ${when}`:null, vn? `✔️ 예식장: ${vn}`:null,'','작성 중 궁금하신 점은 언제든 편하게 말씀해주세요.']
+      : ['💌 모먼트웍스 계약 완료 안내','',`${nm? nm+'님, ':''}모먼트웍스 축의대 대행 서비스 계약이 완료되었습니다.💛`,'소중한 예식, 정성을 다해 함께하겠습니다.','',
+         when? `✔️ 예식일시: ${when}`:null, vn? `✔️ 예식장: ${vn}`:null, `✔️ 상품: ${ctForm.product}`,
+         '✔️ 예식 전 축의대 운영설정서와 고객 전용 페이지(마이모먼트)를 순서대로 안내드리겠습니다.','✔️ 궁금하신 점은 언제든 편하게 말씀해주세요.'];
+    return L.filter(x=> x!==null).join('\n');
+  }
+  function contractHTML(){
+    const P = ['한측','양측','통합'];
+    return `<div class="pp-ev-head"><div><b>계약서 작성</b> <small>대표 전용 · 일정 확인 → 계약서 작성 → 고객 안내</small></div></div>
+      ${ctCalHTML()}
+      <div class="pp-ct-form">
+        <label>예식일<input type="date" data-ctf="date" value="${e(ctForm.date)}"></label>
+        <label>예식 시간<input type="time" data-ctf="time" value="${e(ctForm.time)}" step="600"></label>
+        <label class="w2">예식장<input data-ctf="venue" value="${e(ctForm.venue)}" placeholder="예: 강남 라움아트센터"></label>
+        <label>지역 <small>선택</small><input data-ctf="region" value="${e(ctForm.region)}" placeholder="예: 강남"></label>
+        <label>상품<select data-ctf="product">${P.map(p=>`<option ${p===ctForm.product?'selected':''}>${p}</option>`).join('')}</select></label>
+        <label class="w2">계약자 <small>안내 문구에 들어가요</small><input data-ctf="client" value="${e(ctForm.client)}" placeholder="예: 홍길동"></label>
+      </div>
+      <div class="pp-ct-an" id="ppCtAn">${ctAnalysisHTML()}</div>
+      ${ctListHTML()}
+      <div class="pp-ct-sub">✍️ 계약서 작성</div>
+      <div class="pp-ct-acts"><button class="pp-btn primary" data-pp="ctFrame">${ctFrame?'계약서 화면 접기':'계약서 작성 화면 열기'}</button><a class="pp-btn" href="${CONTRACT_URL}" target="_blank" rel="noopener">↗ 새 창으로 열기</a></div>
+      ${ctFrame? `<div class="pp-ct-frame"><iframe src="${CONTRACT_URL}" title="모먼트웍스 계약서 작성" loading="lazy" allow="clipboard-write"></iframe></div>`:''}
+      <div class="pp-ct-sub">💌 고객 안내 <small>계약서 작성 후 보내세요</small></div>
+      <div class="pp-ct-tabs">${[['done','계약 완료 안내'],['link','계약서 작성 링크 안내']].map(([k,l])=>`<button class="${ctMsgMode===k?'on':''}" data-pp="ctMsgMode" data-v="${k}">${l}</button>`).join('')}</div>
+      <textarea class="pp-ct-msg" data-ctmsg="1" rows="11">${e(ctMessage())}</textarea>
+      <div class="pp-ct-acts"><button class="pp-btn pp-kk" data-pp="ctKakao">${PP_KK} 카카오톡 공유하기</button><button class="pp-btn" data-pp="ctCopy">📋 문자 복사</button></div>
+      ${ctMsgEdit!==null? '<button class="pp-btn sm pp-st-more" data-pp="ctMsgReset">입력한 정보로 문구 다시 만들기</button>':''}`;
+  }
+  async function ctFetchLegs(){
+    const evs = ctDayEvents(), pairs = [], seen = {};
+    for(let i=0;i<evs.length;i++) for(let j=i+1;j<evs.length;j++){
+      const [A, B] = [evs[i], evs[j]]; if(!A.venueName || !B.venueName) continue;
+      if(A.venueName.replace(/\s+/g,'')===B.venueName.replace(/\s+/g,'')) continue;
+      const k = ctVKey(A.venueName, A.region)+'>'+ctVKey(B.venueName, B.region); if(ctLegs[k] || seen[k]) continue; seen[k] = 1;
+      pairs.push({k, a:{id:A.id, date: ctForm.date, venueName:A.venueName, region:A.region, endTime: ctHm(A.end)}, b:{id:B.id, venueName:B.venueName, region:B.region}});
+    }
+    if(!pairs.length){ render(); return; }
+    if(!H.onContractLegs){ ctPlanErr = '미리보기에서는 동선을 계산하지 않아요'; render(); return; }
+    ctPlanBusy = true; ctPlanErr = ''; render();
+    try{
+      const r = await H.onContractLegs(pairs.slice(0, 12).map(p=> ({a:p.a, b:p.b})));
+      if(!r || !r.ok) throw new Error((r && r.error) || '동선을 계산하지 못했어요');
+      (r.legs||[]).forEach((lg, i)=>{ const p = pairs[i]; if(p) ctLegs[p.k] = lg; });
+    }catch(err){ ctPlanErr = err.message || '동선을 계산하지 못했어요'; }
+    finally{ ctPlanBusy = false; render(); }
+  }
+  async function ctClick(act, el){
+    const v = el.dataset.v;
+    if(act==='ctDay'){ ctForm.date = v; ctMonth = v.slice(0,7); render(); const a = document.getElementById('ppCtAn'); if(a) try{ a.scrollIntoView({block:'start', behavior:'smooth'}); }catch(_){} if(ctForm.venue && ctForm.time) ctFetchLegs(); return true; }
+    if(act==='ctMon'){ const [y, m] = (ctMonth||today().slice(0,7)).split('-').map(Number); const d = new Date(y, m-1+Number(v), 1); ctMonth = ctDs(d).slice(0,7); render(); return true; }
+    if(act==='ctLegs'){ ctFetchLegs(); return true; }
+    if(act==='ctListAll'){ ctListAll = !ctListAll; render(); return true; }
+    if(act==='ctFrame'){ ctFrame = !ctFrame; render(); return true; }
+    if(act==='ctMsgMode'){ ctMsgMode = v; ctMsgEdit = null; render(); return true; }
+    if(act==='ctMsgReset'){ ctMsgEdit = null; render(); return true; }
+    if(act==='ctCopy'){ const ok = await copyText(ctMessage()); toast(ok? '안내 문구를 복사했어요 · 문자에 붙여넣어 주세요' : '복사하지 못했어요'); return true; }
+    if(act==='ctKakao'){ const t = ctMessage(); await copyText(t);
+      if(navigator.share && isPhoneUA()){ try{ await navigator.share({text: t}); return true; }catch(err){ if(err && err.name==='AbortError') return true; } }
+      toast('안내 문구를 복사했어요 · 카카오톡 대화창에 붙여넣어 주세요'); return true; }
+    return false;
+  }
+  let ctT = null;
+  function ctInput(t){
+    if(t.dataset.ctmsg){ ctMsgEdit = t.value; return; }
+    const f = t.dataset.ctf; ctForm[f] = t.value;
+    if(f==='date' && t.value) ctMonth = t.value.slice(0,7);
+    if(ctMsgEdit===null){ const m = root.querySelector('[data-ctmsg]'); if(m) m.value = ctMessage(); }
+    clearTimeout(ctT); ctT = setTimeout(()=>{   // 입력칸은 그대로 두고 분석 · 달력만 다시 그림
+      const an = document.getElementById('ppCtAn'); if(an) an.innerHTML = ctAnalysisHTML();
+      if(f==='date'){ const cal = root.querySelector('.pp-ct-cal'); if(cal) cal.outerHTML = ctCalHTML(); }
+    }, f==='venue'||f==='region'||f==='client' ? 400 : 60);
+  }
+  /* ===== 대표 전용: 정산관리 (통합관리시스템 정산서와 같은 계산 · 카카오톡 / 문자 정산 안내) ===== */
+  let stData = null, stErr = '', stLoading = false, stOpen = null, stSyncing = false, stShowDone = false;
+  const stDraft = {}, stArr = {}, stBusy = {};
+  const stWon = n=> (Number(n)<0?'-':'') + String(Math.abs(Math.round(Number(n)||0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  const stNum = v=> (v===null || v===undefined || String(v).trim()==='') ? null : (Number(String(v).replace(/[^0-9]/g,''))||0);
+  function stItem(rid){ return stData && (stData.items||[]).find(x=> x.id===rid); }
+  function stDraftOf(it){
+    if(!stDraft[it.id]){ const g = it.guest; stDraft[it.id] = {actual: g.actual, sur: g.surOverride, gsd: g.gsAmount||null, gsRemoved: !!g.gsRemoved, note: it.note||''}; }
+    return stDraft[it.id];
+  }
+  function stCalc(it, d){
+    d = d || stDraftOf(it); const g = it.guest, a = it.amounts || {};
+    const actual = d.actual, over = (actual!==null && g.base) ? Math.max(0, actual - g.base) : 0, auto = over ? Math.ceil(over/(g.unit||1))*g.price : 0;
+    const sur = d.sur!==null ? d.sur : auto, gsAmount = Number(d.gsd)||0;
+    const gsOver = !!(gsAmount && g.gsMax && actual!==null && actual > g.gsMax), gsd = (d.gsRemoved || gsOver) ? 0 : gsAmount;
+    const balance = (Number(a.balance)||0) + (Number(a.guestScaleDiscount)||0) - (Number(a.surcharge)||0) - gsd + sur;
+    return {actual, over, auto, sur, manual: d.sur!==null, gsAmount, gsOver, gsd, balance, final: balance - (Number(a.reviewDay)||0)};
+  }
+  function stHeld(it){ return it.date && it.date <= today(); }
+  async function stLoad(force){
+    if(!H.onSettle){ stErr = '미리보기에서는 정산 목록을 불러오지 않아요'; render(); return; }
+    if(stLoading || (stData && !force)) return;
+    stLoading = true; stErr = ''; render();
+    try{ const r = await H.onSettle(); if(!r || !r.ok) throw new Error((r && r.error) || '불러오지 못했어요'); stData = r; Object.keys(stDraft).forEach(k=> delete stDraft[k]); }
+    catch(err){ stErr = err.message || '불러오지 못했어요'; }
+    finally{ stLoading = false; render(); }
+    if(stData) stAutoSync();
+  }
+  function stAutoOk(it){ return !it.settled && it.hasArrange && (it.guest.actual===null || it.guestsFrom==='arrange'); }
+  async function stGuests(it, force){
+    const c = stArr[it.id];
+    if(c && !force && (c.loading || Date.now()-c.at < 60000)) return c;
+    if(!it.hasArrange) return stArr[it.id] = {error:'내역정리 접속코드가 아직 없어요', none:true, at:Date.now()};
+    if(!H.onSettleGuests) return stArr[it.id] = {error:'미리보기에서는 불러오지 않아요', at:Date.now()};
+    stArr[it.id] = {loading:true, at:Date.now()};
+    try{ const r = await H.onSettleGuests(it.id); stArr[it.id] = r && r.ok ? {guests:Number(r.guests)||0, sides:r.sides||[], at:Date.now()} : {error:(r&&r.error)||'불러오지 못했어요', at:Date.now()}; }
+    catch(_){ stArr[it.id] = {error:'서버에 연결하지 못했어요', at:Date.now()}; }
+    return stArr[it.id];
+  }
+  async function stSave(it, patch, msg){
+    if(!H.onSettleSave){ toast('미리보기에서는 저장되지 않아요'); return false; }
+    stBusy[it.id] = true; render();
+    try{
+      const r = await H.onSettleSave(it.id, patch);
+      if(!r || !r.ok) throw new Error((r && r.error) || '저장하지 못했어요');
+      if(r.item){ const i = stData.items.findIndex(x=> x.id===it.id); if(i>=0) stData.items[i] = r.item; }
+      delete stDraft[it.id]; if(msg) toast(msg); return true;
+    }catch(err){ toast(err.message || '저장하지 못했어요'); return false; }
+    finally{ stBusy[it.id] = false; render(); }
+  }
+  async function stMatch(it, force){   // 축의금 내역정리 하객 수 → 실제 하객 수 자동 매칭 (비어 있거나 자동으로 넣은 값일 때만)
+    const c = await stGuests(it, force);
+    const cur = stItem(it.id) || it;
+    if(c.guests!==undefined && c.guests>0 && stAutoOk(cur) && cur.guest.actual!==c.guests){
+      await stSave(cur, {actualGuests:c.guests, guestsFrom:'arrange'}, `${cur.name}님 · 내역정리 하객 ${c.guests}명으로 자동 정산했어요`); return true;
+    }
+    if(tab==='settle') render(); return false;
+  }
+  async function stAutoSync(){
+    if(stSyncing || !stData) return; stSyncing = true;
+    try{ for(const it of stData.items.filter(x=> stHeld(x) && stAutoOk(x)).slice(0, 12)){ await stMatch(it); } }
+    finally{ stSyncing = false; }
+  }
+  function stDocHTML(it, forImg){
+    const d = stDraftOf(it), c = stCalc(it, d), a = it.amounts || {}, g = it.guest;
+    const line = (l, v, sign, sub, cls)=> v ? `<tr class="${cls||''}"><td>${l}${sub? `<small>${e(sub)}</small>`:''}</td><td>${sign||''}${stWon(Math.abs(v))}</td></tr>` : '';
+    return `<div class="pp-sd${forImg?' img':''}">
+      <div class="pp-sd-h">${typeof MW_LOGO_MARK!=='undefined'? `<img src="${MW_LOGO_MARK}" alt="">`:''}<div><small>MOMENT WORKS</small><b>정 산 서</b></div><span>발행일 ${e(today())}<br>계약코드 ${e(it.contractCode||'-')}</span></div>
+      <table class="pp-sd-info"><tr><th>계약자</th><td>${e(it.name)}</td></tr><tr><th>연락처</th><td>${e(it.phone||'-')}</td></tr>
+        <tr><th>예식일시</th><td>${e(it.date)} ${e(it.time)}</td></tr><tr><th>예식장</th><td>${e(it.venue)} ${e(it.hall)}</td></tr><tr><th>상품</th><td>${e(it.product||'-')}</td></tr></table>
+      <div class="pp-sd-t">하객 현황</div>
+      <table class="pp-sd-g"><tr><th>기준 인원</th><th>예상 하객</th><th>실제 하객</th><th>초과 인원</th></tr>
+        <tr><td>${g.base? g.base+'명':'-'}</td><td>${it.expected? it.expected+'명':'-'}</td><td><b>${c.actual!==null? c.actual+'명':'미입력'}</b></td><td class="${c.over?'over':''}">${c.actual===null?'-':(c.over? c.over+'명':'없음')}</td></tr></table>
+      <div class="pp-sd-t">정산 내역</div>
+      <table class="pp-sd-l">
+        ${line('기준금액', a.base||0.0001, '')}
+        ${line('출장비', a.travel, '+ ')}
+        ${line('식권 제작 서비스', a.ticket, '+ ', '', 'add')}
+        ${line('하객 기준인원 초과 추가금', c.sur, '+ ', c.over ? `초과 ${c.over}명 · ${(g.unit===1?'1인당 ':g.unit+'명당 ')+stWon(g.price)}${c.manual?' (조정 금액)':''}` : (c.manual?'조정 금액':''), 'add')}
+        ${line('얼리버드 할인', a.earlyBird, '− ')}
+        ${line('짝꿍코드 할인', a.partnerDiscount, '− ')}
+        ${line('추천 할인', a.referralDiscount, '− ')}
+        ${line('계약후기 할인', a.reviewContract, '− ')}
+        ${line('하객규모할인', c.gsd, '− ')}
+        ${line('계약금 (기수령)', a.deposit, '− ')}
+        <tr class="sub"><td>잔금</td><td>${stWon(c.balance)}</td></tr>
+        ${line('본식후기 할인', a.reviewDay, '− ')}
+        <tr class="tot"><td>최종 정산금액</td><td>${stWon(c.final)}</td></tr>
+      </table>
+      ${d.note ? `<div class="pp-sd-note"><b>비고</b> ${e(d.note).replace(/\n/g,'<br>')}</div>`:''}
+      <div class="pp-sd-sign"><span>${it.settled?'정산 완료':'위와 같이 정산합니다.'}</span><b>모먼트웍스</b></div>
+    </div>`;
+  }
+  function stMessage(it){
+    const c = stCalc(it);
+    const L = ['💌 모먼트웍스 잔금 정산 안내','','모먼트웍스 축의대 대행 잔금 정산을 안내드립니다.💛','','정산내역서를 확인하신 후,','내일까지 잔금 정산을 부탁드립니다.','',
+      `✔️ 잔금: ${String(Math.round(c.final)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}원`,'✔️ 입금 계좌','- 카카오뱅크 3333-37-9293260','- 예금주: 김현관(모먼트웍스)',
+      '✔️ 현금영수증(계약금+잔금)은 계약자분의 핸드폰번호로 발행됩니다. 다른 분 번호로 발행을 원하신다면 핸드폰번호를 말씀 부탁드립니다.',
+      '✔️ 축의내역 중 성함/금액 등 수정이 필요하신 사항은 언제든지 편하게 말씀해주시면 수정본 송부드리겠습니다.'];
+    if(c.gsd > 0) L.push(`✔️ 하객 규모할인 ${Math.round(c.gsd/10000)}만원 적용되었습니다.`);
+    return L.join('\n');
+  }
+  function stGsHint(it){
+    const g = it.guest, c = stCalc(it);
+    if(!g.gsMax) return '하객규모할인 기준: 한측 100명 이하 · 양측 200명 이하';
+    if(c.actual===null) return `하객규모할인 기준: ${e(it.product)} ${g.gsMax}명 이하 → ${stWon(g.gsSuggest)} 할인`;
+    if(c.gsOver) return `<b class="bad">⚠️ 실제 하객 ${c.actual}명 — 기준(${g.gsMax}명) 초과로 하객규모할인이 빠져요 (정산서에는 표시되지 않아요)</b>`;
+    if(c.gsAmount) return stDraftOf(it).gsRemoved ? `하객 ${c.actual}명 · 기준 이내지만 직접 제외로 설정돼 있어요` : `<b class="ok">✔️ 실제 하객 ${c.actual}명 · 하객규모할인 ${stWon(c.gsAmount)} 적용</b>`;
+    return `하객 ${c.actual}명 · 규모할인 기준 이내예요 <button class="pp-btn sm" data-pp="stGsApply" data-rid="${e(it.id)}">${stWon(g.gsSuggest)} 할인 넣기</button>`;
+  }
+  function stArrHTML(it){
+    const c = stArr[it.id], d = stDraftOf(it);
+    if(!it.hasArrange) return '📒 축의금 내역정리 접속코드가 아직 없어요';
+    if(!c || c.loading) return '📒 축의금 내역정리 하객 수 확인 중…';
+    if(c.error) return `📒 ${e(c.error)} <button class="pp-btn sm" data-pp="stArr" data-rid="${e(it.id)}">다시</button>`;
+    const same = d.actual===c.guests;
+    return `📒 내역정리 하객 <b>${c.guests}명</b>${same? ' · <span class="ok">매칭 완료</span>' : (d.actual!==null? ` · <span class="bad">입력값 ${d.actual}명과 달라요</span>`:'')}
+      <button class="pp-btn sm" data-pp="${same?'stArr':'stArrUse'}" data-rid="${e(it.id)}" data-v="${c.guests}">${same?'다시 불러오기':c.guests+'명으로 반영'}</button>`;
+  }
+  function stDetailHTML(it){
+    const d = stDraftOf(it), c = stCalc(it), busy0 = !!stBusy[it.id];
+    return `<div class="pp-st-det">
+      <div class="pp-st-arr" data-starr="${e(it.id)}">${stArrHTML(it)}</div>
+      <div class="pp-st-form">
+        <label>실제 하객 수<input type="number" inputmode="numeric" min="0" data-stf="actual" data-rid="${e(it.id)}" value="${d.actual===null?'':d.actual}" placeholder="예상 ${it.expected||0}명"></label>
+        <label>하객 초과 추가금 <small>비우면 자동 <span data-stauto="${e(it.id)}">${stWon(c.auto)}</span></small><input type="number" inputmode="numeric" min="0" step="1000" data-stf="sur" data-rid="${e(it.id)}" value="${d.sur===null?'':d.sur}" placeholder="자동 계산"></label>
+        <label>하객규모할인 금액<input type="number" inputmode="numeric" min="0" step="1000" data-stf="gsd" data-rid="${e(it.id)}" value="${d.gsd===null?'':d.gsd}" placeholder="0"></label>
+        <label class="ck"><input type="checkbox" data-stf="gsRemoved" data-rid="${e(it.id)}" ${d.gsRemoved?'checked':''}> 하객규모할인 직접 제외</label>
+        <div class="pp-st-hint" data-stgs="${e(it.id)}">${stGsHint(it)}</div>
+        <label>비고 (정산서에 표시)<textarea rows="2" data-stf="note" data-rid="${e(it.id)}" placeholder="예: 실제 하객 520명으로 초과 추가금 부과">${e(d.note)}</textarea></label>
+      </div>
+      <div class="pp-st-doc" data-stdoc="${e(it.id)}">${stDocHTML(it)}</div>
+      <div class="pp-st-acts">
+        <button class="pp-btn primary" data-pp="stSave" data-rid="${e(it.id)}" ${busy0?'disabled':''}>${busy0?'저장 중…':'저장'}</button>
+        <button class="pp-btn pp-kk" data-pp="stSend" data-v="kakao" data-rid="${e(it.id)}">${PP_KK} 카카오톡 전송하기</button>
+        <button class="pp-btn" data-pp="stSend" data-v="sms" data-rid="${e(it.id)}">✉️ 문자안내</button>
+        ${it.settled ? '<span class="pp-st-done">✅ 정산 완료</span>' : `<button class="pp-btn" data-pp="stDone" data-rid="${e(it.id)}" ${busy0?'disabled':''}>정산 완료 처리</button>`}
+      </div>
+      ${it.sentAt? `<div class="pp-st-hint">마지막 안내: ${e(new Date(it.sentAt).toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}))}</div>`:''}
+    </div>`;
+  }
+  function settleHTML(){
+    if(!stData && !stLoading && !stErr) setTimeout(()=> stLoad(), 0);
+    const head = `<div class="pp-ev-head"><div><b>정산관리</b> <small>대표 전용 · 통합관리시스템 정산서와 같은 계산</small></div><button class="pp-btn sm" data-pp="stReload">새로고침</button></div>`;
+    if(!stData) return head + (stErr ? `<div class="pp-empty">⚠️ ${e(stErr)}</div>` : '<div class="pp-empty">정산 목록을 불러오는 중…</div>');
+    const items = stData.items || [], held = items.filter(x=> !x.settled && stHeld(x)).sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+    const soon = items.filter(x=> !x.settled && !stHeld(x)).sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+    const done = items.filter(x=> x.settled).sort((a,b)=> (b.date+b.time).localeCompare(a.date+a.time));
+    const sum = held.reduce((s,x)=> s + stCalc(x).final, 0);
+    const card = it=>{ const c = stCalc(it), open = stOpen===it.id;
+      return `<div class="pp-st-card${open?' open':''}">
+        <button class="pp-st-row" data-pp="stOpen" data-rid="${e(it.id)}">
+          <span><b>${e(it.name)}</b> ${it.settled?'<em class="done">정산 완료</em>':stHeld(it)?'<em>예식 완료</em>':'<em class="soon">예정</em>'}<small>${e(it.date)} ${e(it.time)} · ${e(it.venue)} ${e(it.hall)} · ${e(it.product)}</small>
+            <small>${c.actual!==null? '실제 하객 '+c.actual+'명':'하객 미입력'}${c.sur? ' · 초과 +'+stWon(c.sur):''}${c.gsd? ' · 규모할인 −'+stWon(c.gsd):''}</small></span>
+          <span class="amt">${stWon(c.final)}<i>${open?'▲':'▼'}</i></span></button>
+        ${open? stDetailHTML(it):''}</div>`; };
+    return head + `<div class="pp-stats">
+        <div class="pp-stat"><span>정산 대기</span><b class="${held.length?'bad':''}">${held.length}건</b></div>
+        <div class="pp-stat"><span>대기 금액</span><b>${stWon(sum)}</b></div>
+        <div class="pp-stat"><span>2주 내 예식</span><b>${soon.length}건</b></div>
+      </div>
+      <p class="pp-ev-tip">예식이 끝난 계약은 <b>축의금 내역정리에 입력된 하객 수</b>로 자동 매칭돼요. 기준인원 초과 하객은 1인당 1,000원 · 하객규모할인은 한측 100명 · 양측 200명 이하일 때만 적용돼요.</p>
+      ${held.length? `<div class="pp-st-sec">예식 완료 · 정산 대기</div>${held.map(card).join('')}` : '<div class="pp-empty">정산 대기 중인 예식이 없어요 🎉</div>'}
+      ${soon.length? `<div class="pp-st-sec">다가오는 예식 (2주 내)</div>${soon.map(card).join('')}`:''}
+      ${done.length? `<button class="pp-btn sm pp-st-more" data-pp="stDoneToggle">${stShowDone?'최근 정산 완료 접기':'최근 정산 완료 '+done.length+'건 보기'}</button>${stShowDone? done.map(card).join(''):''}`:''}`;
+  }
+  function stRefresh(rid){   // 입력 중: 정산서 · 안내만 바꿔 그림 (입력칸은 그대로)
+    const it = stItem(rid); if(!it) return; const c = stCalc(it);
+    const q = s=> root.querySelector(`[${s}="${CSS.escape(rid)}"]`);
+    const doc = q('data-stdoc'); if(doc) doc.innerHTML = stDocHTML(it);
+    const au = q('data-stauto'); if(au) au.textContent = stWon(c.auto);
+    const gs = q('data-stgs'); if(gs) gs.innerHTML = stGsHint(it);
+    const ar = q('data-starr'); if(ar) ar.innerHTML = stArrHTML(it);
+  }
+  let stH2C = null;
+  function stLoadH2C(){
+    if(window.html2canvas) return Promise.resolve(window.html2canvas);
+    return stH2C = stH2C || new Promise((ok, no)=>{ const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; sc.onload = ()=> ok(window.html2canvas); sc.onerror = ()=>{ stH2C = null; no(new Error('이미지 도구를 불러오지 못했어요')); }; document.head.appendChild(sc); });
+  }
+  async function stImage(it){
+    const h2c = await stLoadH2C();
+    const box = document.createElement('div'); box.className = 'pp'; box.style.cssText = 'position:fixed;left:-10000px;top:0;width:640px;background:#fff;';
+    box.innerHTML = stDocHTML(it, true); document.body.appendChild(box);
+    try{
+      const cv = await h2c(box.firstElementChild, {scale:2, backgroundColor:'#ffffff', logging:false});
+      const blob = await new Promise(r=> cv.toBlob(r, 'image/png'));
+      return new File([blob], `모먼트웍스_정산서_${String(it.clientName||it.name).replace(/[\\/:*?"<>|\s]+/g,'')}_${it.date}.png`, {type:'image/png'});
+    } finally { box.remove(); }
+  }
+  async function stSend(it, mode){
+    const text = stMessage(it), phone = String(it.phone||'').replace(/[^0-9]/g,'');
+    const smsHref = `sms:${phone}${/iPhone|iPad|Mac/i.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(text)}`;
+    toast('정산서 이미지를 만드는 중…');
+    let file = null; try{ file = await stImage(it); }catch(err){ toast((err && err.message) || '이미지를 만들지 못했어요 · 문구만 보낼게요'); }
+    await copyText(text);
+    const files = file ? [file] : [];
+    if(navigator.share && (!files.length || (navigator.canShare && navigator.canShare({files})))){
+      try{ await navigator.share(files.length ? {files, text} : {text}); toast(mode==='sms' ? '문자로 보냈어요 · 문구도 복사돼 있어요' : '카카오톡으로 보냈어요 · 문구가 빠졌다면 붙여넣기 해주세요');
+        if(H.onSettleSave) H.onSettleSave(it.id, {sentAt: new Date().toISOString(), sentBy: mode}).catch(()=>{}); return; }
+      catch(err){ if(err && err.name==='AbortError') return; }
+    }
+    if(file){ const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+    if(mode==='sms') location.href = smsHref;
+    toast(`안내 문구를 복사했어요${file? ' · 정산서 이미지는 저장했어요':''}${mode==='sms'?' · 문자 앱에 이미지를 첨부해 주세요':' · 카카오톡에 이미지와 문구를 붙여넣어 주세요'}`);
+    if(H.onSettleSave) H.onSettleSave(it.id, {sentAt: new Date().toISOString(), sentBy: mode}).catch(()=>{});
+  }
+  async function stClick(act, rid, v){
+    const it = rid ? stItem(rid) : null;
+    if(act==='stReload'){ stData = null; stErr = ''; Object.keys(stArr).forEach(k=> delete stArr[k]); stLoad(true); return true; }
+    if(act==='stDoneToggle'){ stShowDone = !stShowDone; render(); return true; }
+    if(!it) return act.indexOf('st')===0 && /^st[A-Z]/.test(act);
+    if(act==='stOpen'){ stOpen = stOpen===rid ? null : rid; render(); if(stOpen) stMatch(it); return true; }
+    if(act==='stArr'){ stArr[rid] = {loading:true, at:Date.now()}; stRefresh(rid); await stMatch(it, true); stRefresh(rid); return true; }
+    if(act==='stArrUse'){ const n = Number(v)||0; await stSave(it, {actualGuests:n, guestsFrom:'arrange'}, `실제 하객 ${n}명으로 정산했어요`); return true; }
+    if(act==='stGsApply'){ const d = stDraftOf(it); d.gsd = it.guest.gsSuggest; d.gsRemoved = false; render(); toast('하객규모할인을 넣었어요 · [저장]을 눌러 확정해 주세요'); return true; }
+    if(act==='stSave'){ const d = stDraftOf(it), ac = stArr[rid];
+      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, note:d.note,
+        guestsFrom: (ac && ac.guests!==undefined && d.actual===ac.guests) ? 'arrange' : (d.actual===null ? '' : 'manual')}, `${it.name}님 정산서를 저장했어요`); return true; }
+    if(act==='stDone'){ if(!confirm(`${it.name}님 정산을 완료 처리할까요? (최종 정산금액 ${stWon(stCalc(it).final)})`)) return true;
+      const d = stDraftOf(it);
+      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, note:d.note, settlementDone:true}, `${it.name}님 정산 완료 처리했어요`); return true; }
+    if(act==='stSend'){ stSend(it, v); return true; }
+    return false;
+  }
+  function stInput(t){
+    const rid = t.dataset.rid, f = t.dataset.stf, it = stItem(rid); if(!it) return;
+    const d = stDraftOf(it);
+    if(f==='note') d.note = t.value; else if(f==='gsRemoved') d.gsRemoved = !!t.checked; else d[f] = stNum(t.value);
+    stRefresh(rid);
   }
   const PP_KK = '<svg class="pp-kk-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3C1E1E" d="M12 3.2C6.6 3.2 2.3 6.6 2.3 10.8c0 2.7 1.8 5.1 4.5 6.4l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.4 0 .9.1 1.3.1 5.4 0 9.7-3.4 9.7-7.7S17.4 3.2 12 3.2z"/></svg>';
   /* ===== 대표 전용: 예식 당일 단계별 안내 (카카오톡 공유 · 문자) ===== */
@@ -4088,7 +4624,7 @@ const PartnerPortal = (function(){
     computeNew();
     if(H.onCache){ try{ H.onCache(view); }catch(e){} }
     const pendingCount = upcoming().filter(ev=>!ev.confirmed).length;
-    const body = tab==='home'?homeHTML(): tab==='work'?workHTML(): tab==='practice'?practiceHTML(): tab==='schedule'?scheduleHTML(): tab==='confirm'?confirmHTML(): tab==='done'?doneHTML(): tab==='all'?allHTML(): tab==='day'?dayHTML(): tab==='arrange'?arrangeHTML(): tab==='route'?routeHTML(): tab==='pay'?(payOk || MGR()? payHTML() : payLockedHTML()): tab==='avail'?availHTML(): noticeHTML();
+    const body = tab==='home'?homeHTML(): tab==='work'?workHTML(): tab==='practice'?practiceHTML(): tab==='schedule'?scheduleHTML(): tab==='confirm'?confirmHTML(): tab==='done'?doneHTML(): tab==='all'?allHTML(): tab==='alldone'?allDoneHTML(): tab==='settle'?settleHTML(): tab==='contract'?contractHTML(): tab==='day'?dayHTML(): tab==='arrange'?arrangeHTML(): tab==='route'?routeHTML(): tab==='pay'?(payOk || MGR()? payHTML() : payLockedHTML()): tab==='avail'?availHTML(): noticeHTML();
     const updated = view.generatedAt ? new Date(view.generatedAt) : new Date();
     // 상단 메뉴바의 가로 스크롤 위치를 기억 → 다시 그린 뒤 그대로 복원 (뒤쪽 메뉴를 눌러도 앞으로 돌아가지 않게)
     const oldNav = root.querySelector('.pp-tabs');
@@ -4183,6 +4719,8 @@ const PartnerPortal = (function(){
       const q = qGet(); pend.forEach(ev=>{ const op = {type:'confirm', recordId:ev.recordId, value:true}; q.push(op); applyLocal(op); }); qSet(q);
       render(); pendingDot(); toast(`${pend.length}건 확정 완료! 대표에게 전달돼요`); flushQueue(); return;
     }
+    if(act && /^st[A-Z]/.test(act) && await stClick(act, rid, v)) return;
+    if(act && /^ct[A-Z]/.test(act) && await ctClick(act, el)) return;
     if(act==='allList'){ schedFilter=null; render(); window.scrollTo(0,0); return; }
     if(act==='tab'){
       if(v!=='pay') payOk = false;   // 다른 메뉴로 가면 다시 잠김
@@ -4367,6 +4905,8 @@ const PartnerPortal = (function(){
     }
   }
   function onInput(ev){
+    if(ev.target && ev.target.dataset && ev.target.dataset.stf){ stInput(ev.target); return; }
+    if(ev.target && ev.target.dataset && (ev.target.dataset.ctf || ev.target.dataset.ctmsg)){ ctInput(ev.target); return; }
     if(ev.target && ev.target.classList && ev.target.classList.contains('pp-pin')){ ev.target.value = String(ev.target.value||'').replace(/\D/g,'').slice(0,6); return; }
     if(ev.target.dataset && ev.target.dataset.dayt){ dayEdit[ev.target.dataset.dayt] = ev.target.value; return; }
     if(ev.target.dataset && ev.target.dataset.dayden){
@@ -4629,6 +5169,10 @@ function openPortal(view){
     onOps: (ops)=> postOp(null, ops),
     onRoute: async (until)=>{ const r = await fetch(apiUrl({action:'routePlan', code: CODE, until: until||''}), {method:'GET'}); return await r.json(); },
     onDayReport: async (rid)=>{ const r = await fetch(apiUrl({action:'dayReport', code: CODE, rid}), {method:'GET'}); return await r.json(); },
+    onContractLegs: async (pairs)=>{ const r = await fetch(apiUrl({action:'contractLegs', code: CODE, pairs: JSON.stringify(pairs)}), {method:'GET'}); return await r.json(); },
+    onSettle: async ()=>{ const r = await fetch(apiUrl({action:'settleOffice', code: CODE}), {method:'GET'}); return await r.json(); },
+    onSettleGuests: async (rid)=>{ const r = await fetch(apiUrl({action:'settleGuests', code: CODE, rid}), {method:'GET'}); return await r.json(); },
+    onSettleSave: async (rid, patch)=>{ const r = await fetch(apiUrl({action:'settleUpdate'}), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({code: CODE, rid, patch})}); return await r.json(); },
     onCloseStats: async (rid)=>{ const r = await fetch(apiUrl({action:'closeStats', code: CODE, rid}), {method:'GET'}); return await r.json(); },
     onDepart: async (rid, lat, lng)=>{ const r = await fetch(apiUrl({action:'depart', code: CODE, rid, lat: Number(lat).toFixed(4), lng: Number(lng).toFixed(4)}), {method:'GET'}); return await r.json(); },
     onLogout: ()=>{ if(confirm('로그아웃할까요? 자동 로그인도 해제돼요.')){ try{ localStorage.removeItem(viewKey(CODE)); }catch(e){} ls(LS_CODE, null); CODE=''; screenLogin(); } }
