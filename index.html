@@ -941,9 +941,10 @@ body.pp-cam-on{overflow:hidden}
 .pp-st-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;}
 .pp-st-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5A4E46;}
 .pp-st-form label small{font-weight:500;color:#8A7E76;}
-.pp-st-form label:nth-of-type(5){grid-column:1/-1;}
+.pp-st-form label:nth-of-type(6){grid-column:1/-1;}
 .pp-st-form input[type=number],.pp-st-form textarea{font:inherit;font-size:15px;font-weight:600;padding:9px 10px;border:1px solid #DDD3C7;border-radius:10px;background:#FFFDF9;width:100%;box-sizing:border-box;}
 .pp-st-form label.ck{flex-direction:row;align-items:center;gap:6px;color:#C8553D;grid-column:1/-1;}
+.pp-st-form label.ck.force{color:#8A5A00;}
 .pp-st-hint{grid-column:1/-1;font-size:12px;color:#7A6E66;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .pp-st-doc{overflow-x:auto;border-radius:10px;border:1px solid #EAE3D9;}
 .pp-st-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -1005,6 +1006,11 @@ body.pp-cam-on{overflow:hidden}
 .pp-ct-frame{border:1px solid #EAE3D9;border-radius:14px;overflow:hidden;background:#fff;margin:6px 0;} .pp-ct-frame iframe{display:block;width:100%;height:82vh;min-height:560px;border:0;}
 .pp-ct-tabs{display:flex;gap:6px;margin-bottom:6px;} .pp-ct-tabs button{flex:1;border:1px solid #DDD3C7;background:#fff;border-radius:10px;padding:8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;} .pp-ct-tabs button.on{background:#1C1719;color:#fff;border-color:#1C1719;}
 .pp-ct-msg{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;line-height:1.6;padding:10px 12px;border:1px solid #DDD3C7;border-radius:12px;background:#FFFDF9;resize:vertical;}
+.pw-myside{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px;padding:8px 10px;border-radius:10px;font-size:13px;}
+.pw-myside.groom{background:#EEF4FC;color:#2E5E8C;} .pw-myside.bride{background:#FDF0F5;color:#C2577E;}
+.pw-myside button{margin-left:auto;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;padding:3px 10px;cursor:pointer;}
+.pw-sidepick .pw-side-g{margin-top:12px;} .pw-sidepick .pw-side-b{font-size:16px;padding:20px 6px;}
+.pw-sidepick .pw-side-b.groom{border-color:#2E5E8C;color:#2E5E8C;} .pw-sidepick .pw-side-b.bride{border-color:#C2577E;color:#C2577E;}
 /* ===== 대시보드 ===== */
 .pp-ev-list,.pp-ev-detail,.pp-ev-head,.pp-ev-tip,.pp-ev-row,.pp-d-next,.pp-d-today,.pp-d-grid button,.pp-d-day,.pp-d-pay,.pp-d-notices button,.pp-d-quick button,.pp-d-sec{color:var(--pp-ink,#241F22)}
 .pp-ev-detail .pp-meta>div{color:var(--pp-ink,#241F22)}
@@ -1816,7 +1822,7 @@ function buildCustomerView(records, db, code, todayStr, withFile){
   var surOverride = pick('guestSurcharge'); surOverride = (surOverride===null||surOverride===undefined||surOverride==='') ? null : n(surOverride);
   var sur = surOverride!==null ? surOverride : (over ? Math.ceil(over/unitN)*price : 0);
   var gsMax = ({'한측': 100, '양측': 200})[String(r.productType || '').trim()] || 0;   // 하객규모할인: 한측 100명 · 양측 200명 이하만 (초과 시 제외)
-  var gsd = (pick('guestScaleRemoved') || (gsMax && actual !== null && actual > gsMax)) ? 0 : n(pick('guestScaleDiscount'));
+  var gsd = (pick('guestScaleRemoved') || (gsMax && actual !== null && actual > gsMax && !pick('guestScaleForce'))) ? 0 : n(pick('guestScaleDiscount'));   // guestScaleForce: 대표 권한으로 기준 초과에도 적용
   var base = n(r.baseAmount), eb = r.earlyBird!=='O' ? 0 : String(r.contractDate||'') >= '2026-09-01' ? (String(r.productType||'').trim()==='양측' ? 50000 : 30000) : (n(r.earlyBirdDiscount)||20000);
   var pd = (r.partnerCode && String(r.partnerCode).trim() && String(r.partnerCode).trim()!=='-') ? n(r.partnerDiscount) : 0;
   var rd = discountCnt * UNIT, revC = n(r.reviewDiscountContract), deposit = n(r.deposit), travel = n(r.travelFee);
@@ -2727,6 +2733,30 @@ const PartnerPortal = (function(){
     return te[te.length-1] || null;
   }
   let workPin = null;   // 파트너가 직접 고른 예식 {rid, auto} — 자동 전환 시점이 오면 풀림
+  /* 양측 · 통합 계약: 업무 시작 전 내 담당 측(신랑측 · 신부측) 선택 → 식권 · 마감 등 모든 보고를 그 측만 */
+  const MYSIDE_KEY = 'pp_myside_v1';
+  function sideNeeded(ev){ return !!ev && /양측|통합/.test(String(ev.productType||'')); }
+  function sideMap(){ try{ return JSON.parse(localStorage.getItem(MYSIDE_KEY)||'{}') || {}; }catch(_){ return {}; } }
+  function sideKey(ev){ return ((view && view.member && view.member.id) || '') + ':' + ev.recordId; }
+  function mySide(ev){
+    if(!sideNeeded(ev)) return '';
+    if(practice && ev && ev.recordId===practice.ev.recordId) return practice.side || '';
+    const v = sideMap()[sideKey(ev)]; return v==='groom' || v==='bride' ? v : '';
+  }
+  function setMySide(ev, sk){
+    if(practice && ev && ev.recordId===practice.ev.recordId){ practice.side = sk; return; }
+    const m = sideMap(); if(sk) m[sideKey(ev)] = sk; else delete m[sideKey(ev)];
+    const ks = Object.keys(m); if(ks.length > 80) ks.slice(0, ks.length-80).forEach(k=> delete m[k]);
+    try{ localStorage.setItem(MYSIDE_KEY, JSON.stringify(m)); }catch(_){}
+  }
+  const sideLbl = sk=> sk==='groom' ? '신랑측' : sk==='bride' ? '신부측' : '';
+  function sideTag(ev){ const sk = mySide(ev); return sk ? ` · ${sideLbl(sk)} 담당` : ''; }
+  function sidePickHTML(ev){
+    return `<div class="pw-cur pw-sidepick"><div class="pw-cur-top"><span>업무 시작 전</span><b>담당 측 선택</b></div>
+      <h3><span class="pw-ic">🙋</span>오늘 어느 쪽을 담당하나요?</h3>
+      <p>이 예식은 <b>${e(ev.productType)}</b> 계약이에요. 내가 맡은 쪽을 고르면 식권 · 마감보고 등 <b>모든 보고가 그 쪽 내용만</b>으로 만들어져요.</p>
+      <div class="pw-side-g"><button class="pw-side-b groom" data-pp="mySide" data-v="groom">🤵 신랑측 담당</button><button class="pw-side-b bride" data-pp="mySide" data-v="bride">👰 신부측 담당</button></div></div>`;
+  }
   function workEvent(){
     if(practice && tab==='practice') return {ev: practice.ev, live:true, list:[practice.ev], auto: practice.ev.recordId};
     const te = todayEvents();
@@ -2766,7 +2796,7 @@ const PartnerPortal = (function(){
       ms.forEach((m, i)=>{
         const sent = stepSent(ev, m.id);
         const lb = st.kind==='close' && m.id==='m_close' ? '📝 금액 확인 · 최종 마감보고'
-          : m.id==='m_ticketcount' ? '🎫 식권 실수량 보고 <small>신랑 · 신부 한 번에</small>'
+          : m.id==='m_ticketcount' ? `🎫 식권 실수량 보고 <small>${mySide(ev) ? sideLbl(mySide(ev))+'만' : '신랑 · 신부 한 번에'}</small>`
           : (i===0 && st.checkin && !ev.checkinAt) ? `📍 도착 체크인 · ${e(m.label)}` : `💬 ${e(m.label)} 보내기`;
         main.push(`<button class="pw-go ${i? 'alt':''} ${sent?'sent':''}" data-pp="stepMsg" data-v="${id}" data-m="${e(m.id)}">${lb}${sent? '<i>✓ 보냄</i>':''}</button>`);
       });
@@ -2796,7 +2826,8 @@ const PartnerPortal = (function(){
     const idx = list.findIndex(x=> x.recordId===ev.recordId), nxEv = list[idx+1] || null;
     const later = list.filter((x,i)=> i>idx && !wAllDone(x));
     if(!cur && practice && ev===practice.ev) return practiceDoneHTML();
-    const curCard = cur ? `<div class="pw-cur">
+    const needPick = sideNeeded(ev) && !mySide(ev) && !!cur;
+    const curCard = needPick ? sidePickHTML(ev) : cur ? `<div class="pw-cur">
         <div class="pw-cur-top"><span>STEP ${curIdx+1} / ${steps.length}</span>${stepTime(ev,cur)?`<b>목표 ${stepTime(ev,cur)}</b>`:(cur.when?`<b>${e(cur.when)}</b>`:'')}</div>
         <h3>${cur.icon? `<span class="pw-ic">${e(cur.icon)}</span>`:''}${e(cur.title)}</h3>
         <p>${e(cur.detail||'')}</p>
@@ -2813,6 +2844,7 @@ const PartnerPortal = (function(){
         <div class="pw-now">${list.length>1? `지금 진행할 예식 · ${idx+1}/${list.length}` : '오늘 예식'}</div>
         <div><b>${e(ev.venueName)}</b> <small>${e(ev.hallName)}</small></div>
         <div class="pw-times"><span>출근 <b>${e(ev.callTime||'-')}</b></span><span>예식 <b>${e(ev.weddingTime||'-')}</b></span><span>종료 예상 <b>${e(ev.endTime||'-')}</b></span></div>
+        ${sideNeeded(ev) && mySide(ev) ? `<div class="pw-myside ${mySide(ev)}">${mySide(ev)==='groom'?'🤵':'👰'} 나는 <b>${sideLbl(mySide(ev))} 담당</b> · 모든 보고를 ${sideLbl(mySide(ev))}만 해요<button data-pp="mySideReset">변경</button></div>` : ''}
         <div class="pw-meta">계약자 <b>${e(ev.clientName||'-')}</b> · 축의대 ${e(ev.productType||'-')} · 팀 ${(ev.team||[]).map(t=>`${e(t.name)}${t.phone?` <a href="tel:${e(t.phone)}">📞</a>`:''}`).join(', ')}</div>
         ${ev.note?`<div class="pp-note">📌 ${e(ev.note)}</div>`:''}
       </div>
@@ -2905,7 +2937,7 @@ const PartnerPortal = (function(){
   function addPool(list, fl){ return (list||[]).concat([...(fl||[])].filter(f=> /^image\//.test(f.type||'image/'))).slice(0, PHOTO_POOL_MAX); }
   function shotsAll(){
     const x = eventById(sheet.rid), files = sheet.files || [];
-    const text = `[사진 보고] ${x? fdate(x.date)+' '+(x.venueName||'')+' '+(x.clientName||'')+'님 예식' : ''}\n· ${SHOTS.map(s=> s[1]).join(' · ')}` + (files.length? `\n(사진 ${files.length}장)` : '') + (view && view.member && view.member.name ? `\n- ${view.member.name}` : '');
+    const text = `[사진 보고] ${x? fdate(x.date)+' '+(x.venueName||'')+' '+(x.clientName||'')+'님 예식'+sideTag(x) : ''}\n· ${SHOTS.map(s=> s[1]).join(' · ')}` + (files.length? `\n(사진 ${files.length}장)` : '') + (view && view.member && view.member.name ? `\n- ${view.member.name}` : '');
     return {files, ok: files.length>0, text};
   }
   function shotsSheetHTML(){
@@ -2933,7 +2965,7 @@ const PartnerPortal = (function(){
   function closeSteps(){ const s = (sheet && sheet.steps) || []; if(!closeMulti()) return s; return sheet.side ? s.filter(x=> x.key===sheet.side) : []; }
   function closeTextSteps(){ const s = closeSteps(); return s.length ? s : ((sheet && sheet.steps) || []); }   // 담당 측을 안 골랐으면 보고 문구엔 양측 모두
   const sideLb = k=> k==='groom' ? '신랑측' : k==='bride' ? '신부측' : '';
-  function closeHandovers(x0){ const hs = x0 ? handoverOf(x0) : []; return (closeMulti() && sheet.side) ? hs.filter(h=> !h.sk || h.sk===sheet.side) : hs; }
+  function closeHandovers(x0){ const hs = x0 ? handoverOf(x0) : []; return (sheet && sheet.side) ? hs.filter(h=> !h.sk || h.sk===sheet.side) : hs; }
   function closeAll(){
     const st = closeSteps(), x0 = eventById(sheet && sheet.rid), dn = isDenomEv(x0), ck = sheet.ck || {}, ph = sheet.ph || {};
     const recv = String(sheet.recv||'').trim(), issue = String(sheet.issue||'').trim() || '없음';
@@ -2942,7 +2974,7 @@ const PartnerPortal = (function(){
     const denOk = !dn || (st.length>0 && st.every(x=> denCheck(x, sheet.den[x.key]).ok));
     const phOk = closePhotos().length >= closeGuide().ph.length;
     const ckOk = !!(ck.seal && ck.video && recv);
-    const L = [`[마감 보고] ${x0? fdate(x0.date)+' '+(x0.venueName||'')+' '+(x0.clientName||'')+'님 예식' : ''}${closeMulti() && sheet.side? ' · '+sideLb(sheet.side)+' 담당' : ''}`];
+    const L = [`[마감 보고] ${x0? fdate(x0.date)+' '+(x0.venueName||'')+' '+(x0.clientName||'')+'님 예식' : ''}${sheet.side && (closeMulti() || sheet.sideLock)? ' · '+sideLb(sheet.side)+' 담당' : ''}`];
     closeTextSteps().forEach(x=>{
       const s = closeStat(x), n = v=> (v===undefined || v===null || v==='') ? '-' : v;
       L.push('', `■ 축의금 집계${st.length>1? ' · '+x.label : ''}`, `· 접수금액: ${has(x)? wonF(s.total)+'원' : '-'}${ck['amt_'+x.key]? ' (금액 확인 ✓)' : ''}`, `· 접수하객: ${n(s.guests)}명`, `· 대인 식권 사용/잔량: ${n(s.useAdult)}장/${n(s.remainAdult)}장`, `· 소인 식권 사용/잔량: ${n(s.useChild)}장/${n(s.remainChild)}장`);
@@ -2971,7 +3003,8 @@ const PartnerPortal = (function(){
       <details class="pw-info" style="margin-top:10px;"><summary>기다리지 않고 바로 보고하기 <small>금액은 직접 적어 주세요</small></summary>${fb()}</details></div>`;
     if(sheet.err || !all0.length) return top+`<div class="pp-day-wait">⚠️ ${e(sheet.err || '내역정리 집계가 없어요')}<br><button class="pp-btn" data-pp="closeReload" style="margin-top:8px;">↻ 다시 불러오기</button></div>
       <p class="pw-sheet-sub" style="margin:10px 0 6px;">집계 없이 바로 보고할 수 있어요. 아래 문구를 고쳐서 보내고, 대표에게도 알려주세요.</p>${fb()}</div>`;
-    const sidePick = closeMulti() ? `<div class="pw-cs pw-side ${sheet.side?'':'need'}"><div class="pw-cs-h ${sheet.side?'ok':''}"><span>${sheet.side?'✓':'!'}</span><b>오늘 담당한 쪽</b><small>선택한 쪽의 금액 · 인수자 · 내용만 보고해요</small></div>
+    const sidePick = sheet.sideLock ? `<div class="pw-cs pw-side"><div class="pw-cs-h ok"><span>✓</span><b>${sheet.side==='groom'?'🤵':'👰'} ${sideLbl(sheet.side)} 담당</b><small>업무 시작 때 고른 담당 측이에요 · ${sideLbl(sheet.side)}의 금액 · 식권 · 인수자만 보고해요</small></div></div>`
+      : closeMulti() ? `<div class="pw-cs pw-side ${sheet.side?'':'need'}"><div class="pw-cs-h ${sheet.side?'ok':''}"><span>${sheet.side?'✓':'!'}</span><b>오늘 담당한 쪽</b><small>선택한 쪽의 금액 · 인수자 · 내용만 보고해요</small></div>
         <div class="pw-side-g"><button class="pw-side-b groom ${sheet.side==='groom'?'on':''}" data-pp="closeSide" data-v="groom">🤵 신랑측 담당</button><button class="pw-side-b bride ${sheet.side==='bride'?'on':''}" data-pp="closeSide" data-v="bride">👰 신부측 담당</button></div></div>` : '';
     if(closeMulti() && !sheet.side) return top+`<p class="pw-sheet-sub" style="margin:0 0 10px;">이 예식은 신랑측 · 신부측 집계가 따로 있어요. 오늘 내가 담당한 쪽을 먼저 선택해 주세요.</p>${sidePick}
       <details class="pw-info" style="margin-top:12px;"><summary>담당 측을 고르지 않고 바로 보고하기 <small>양측 내용이 모두 들어가요</small></summary>
@@ -3022,7 +3055,7 @@ const PartnerPortal = (function(){
   }
   function tkPlan(ev, sk, k){ const v = cardVal(ev, `ticket_${k==='a'?'adult':'child'}_${sk}`).replace(/[^0-9]/g,''); return v==='' ? null : Number(v); }
   function tkAll(){
-    const x = eventById(sheet.rid), sides = ticketSides(x), t = sheet.tk || {};
+    const x = eventById(sheet.rid), ms = mySide(x), sides = ms ? [ms] : ticketSides(x), t = sheet.tk || {};
     const num = v=> String(v==null?'':v).replace(/[^0-9]/g,'');
     let A = 0, C = 0, filled = true;
     const rows = sides.map(sk=>{
@@ -3034,7 +3067,7 @@ const PartnerPortal = (function(){
       const st = (a==='' || c==='') ? '' : !plan ? '' : d.length ? '⚠️ '+d.join(', ') : '✓ 배정 수량과 일치';
       return {sk, lb: sk==='groom'?'신랑측':'신부측', a, c, plan, st, bad: d.length>0};
     });
-    const L = [`[식권 실수량] ${x? fdate(x.date)+' '+(x.venueName||'')+' '+(x.clientName||'')+'님 예식':''}`];
+    const L = [`[식권 실수량] ${x? fdate(x.date)+' '+(x.venueName||'')+' '+(x.clientName||'')+'님 예식'+sideTag(x):''}`];
     rows.forEach(r=> L.push(`■ ${r.lb}: 대인 ${r.a||'__'}매 · 소인 ${r.c||'__'}매${r.st? ' ('+(r.bad? r.plan+' → '+r.st.replace('⚠️ ','') : '배정 수량과 일치 ✓')+')' : ''}`));
     if(rows.length>1) L.push(`■ 합계: 대인 ${A}매 · 소인 ${C}매 (총 ${A+C}매)`);
     if(view && view.member && view.member.name) L.push(`- ${view.member.name}`);
@@ -3063,9 +3096,12 @@ const PartnerPortal = (function(){
   function openCompose(mid, step){
     const {ev} = workEvent(); const rid = (sheet && sheet.rid) || (ev && ev.recordId); const x = eventById(rid); step = step || '';
     const m = msgById(mid); if(!m || !x){ toast('예식 정보를 찾지 못했어요'); return; }
-    if(mid==='m_close' && !(sheet && sheet.manual)){ sheet = {mode:'close', rid, mid, step, den:{}, amt:{}, ck:{}, phs:[], recv: handoverText(x), issue:'', steps:null, err:'', loading:false}; render(); closeLoad(); return; }
+    if(mid==='m_close' && !(sheet && sheet.manual)){ sheet = {mode:'close', rid, mid, step, den:{}, amt:{}, ck:{}, phs:[], recv: handoverText(x), issue:'', steps:null, err:'', loading:false, side: mySide(x) || undefined, sideLock: !!mySide(x)};
+      if(sheet.side){ const hs = closeHandovers(x); if(hs.length) sheet.recv = hs.map(h=> [h.rel, h.name].filter(Boolean).join(' ')).join(' / '); }
+      render(); closeLoad(); return; }
     if(mid==='m_ticketcount' && !(sheet && sheet.manual)){ sheet = {mode:'tickets', rid, mid, step, tk:{}}; render(); return; }
     sheet = {mode:'compose', rid, mid, step, base: fillMsg(m.body, x), vals: {}, ticket: ''};
+    if(mySide(x)){ const b = sheet.base.split('\n'); b[0] = b[0] + sideTag(x); sheet.base = b.join('\n'); }
     sheet.text = fillFields(sheet.base, Object.fromEntries((m.fields||[]).map(f=>[f.key,'']))) ;
     render();
   }
@@ -4128,16 +4164,17 @@ const PartnerPortal = (function(){
   const stNum = v=> (v===null || v===undefined || String(v).trim()==='') ? null : (Number(String(v).replace(/[^0-9]/g,''))||0);
   function stItem(rid){ return stData && (stData.items||[]).find(x=> x.id===rid); }
   function stDraftOf(it){
-    if(!stDraft[it.id]){ const g = it.guest; stDraft[it.id] = {actual: g.actual, sur: g.surOverride, gsd: g.gsAmount||null, gsRemoved: !!g.gsRemoved, note: it.note||''}; }
+    if(!stDraft[it.id]){ const g = it.guest; stDraft[it.id] = {actual: g.actual, sur: g.surOverride, gsd: g.gsAmount||null, gsRemoved: !!g.gsRemoved, gsForce: !!g.gsForce, note: it.note||''}; }
     return stDraft[it.id];
   }
   function stCalc(it, d){
     d = d || stDraftOf(it); const g = it.guest, a = it.amounts || {};
     const actual = d.actual, over = (actual!==null && g.base) ? Math.max(0, actual - g.base) : 0, auto = over ? Math.ceil(over/(g.unit||1))*g.price : 0;
     const sur = d.sur!==null ? d.sur : auto, gsAmount = Number(d.gsd)||0;
-    const gsOver = !!(gsAmount && g.gsMax && actual!==null && actual > g.gsMax), gsd = (d.gsRemoved || gsOver) ? 0 : gsAmount;
+    const gsForced = !!(d.gsForce && gsAmount && g.gsMax && actual!==null && actual > g.gsMax);   // 대표 권한: 기준 초과에도 규모할인 적용
+    const gsOver = !!(gsAmount && g.gsMax && actual!==null && actual > g.gsMax) && !d.gsForce, gsd = (d.gsRemoved || gsOver) ? 0 : gsAmount;
     const balance = (Number(a.balance)||0) + (Number(a.guestScaleDiscount)||0) - (Number(a.surcharge)||0) - gsd + sur;
-    return {actual, over, auto, sur, manual: d.sur!==null, gsAmount, gsOver, gsd, balance, final: balance - (Number(a.reviewDay)||0)};
+    return {actual, over, auto, sur, manual: d.sur!==null, gsAmount, gsOver, gsForced, gsd, balance, final: balance - (Number(a.reviewDay)||0)};
   }
   function stHeld(it){ return it.date && it.date <= today(); }
   async function stLoad(force){
@@ -4227,7 +4264,9 @@ const PartnerPortal = (function(){
     const g = it.guest, c = stCalc(it);
     if(!g.gsMax) return '하객규모할인 기준: 한측 100명 이하 · 양측 200명 이하';
     if(c.actual===null) return `하객규모할인 기준: ${e(it.product)} ${g.gsMax}명 이하 → ${stWon(g.gsSuggest)} 할인`;
-    if(c.gsOver) return `<b class="bad">⚠️ 실제 하객 ${c.actual}명 — 기준(${g.gsMax}명) 초과로 하객규모할인이 빠져요 (정산서에는 표시되지 않아요)</b>`;
+    if(c.gsOver) return `<b class="bad">⚠️ 실제 하객 ${c.actual}명 — 기준(${g.gsMax}명) 초과로 하객규모할인이 빠져요 (정산서에는 표시되지 않아요)</b> <button class="pp-btn sm" data-pp="stGsForce" data-rid="${e(it.id)}">🔑 대표 권한으로 적용</button>`;
+    if(c.gsForced) return stDraftOf(it).gsRemoved ? `하객 ${c.actual}명 · 대표 권한 적용이 켜져 있지만 직접 제외로 설정돼 있어요` : `<b class="ok">🔑 대표 권한 — 기준(${g.gsMax}명) 초과(실제 ${c.actual}명)에도 하객규모할인 ${stWon(c.gsAmount)} 적용</b>`;
+    if(!c.gsAmount && c.actual > g.gsMax) return `하객 ${c.actual}명 · 기준(${g.gsMax}명) 초과라 규모할인 대상이 아니에요 <button class="pp-btn sm" data-pp="stGsForce" data-rid="${e(it.id)}">🔑 대표 권한으로 ${stWon(g.gsSuggest)} 할인 적용</button>`;
     if(c.gsAmount) return stDraftOf(it).gsRemoved ? `하객 ${c.actual}명 · 기준 이내지만 직접 제외로 설정돼 있어요` : `<b class="ok">✔️ 실제 하객 ${c.actual}명 · 하객규모할인 ${stWon(c.gsAmount)} 적용</b>`;
     return `하객 ${c.actual}명 · 규모할인 기준 이내예요 <button class="pp-btn sm" data-pp="stGsApply" data-rid="${e(it.id)}">${stWon(g.gsSuggest)} 할인 넣기</button>`;
   }
@@ -4249,6 +4288,7 @@ const PartnerPortal = (function(){
         <label>하객 초과 추가금 <small>비우면 자동 <span data-stauto="${e(it.id)}">${stWon(c.auto)}</span></small><input type="number" inputmode="numeric" min="0" step="1000" data-stf="sur" data-rid="${e(it.id)}" value="${d.sur===null?'':d.sur}" placeholder="자동 계산"></label>
         <label>하객규모할인 금액<input type="number" inputmode="numeric" min="0" step="1000" data-stf="gsd" data-rid="${e(it.id)}" value="${d.gsd===null?'':d.gsd}" placeholder="0"></label>
         <label class="ck"><input type="checkbox" data-stf="gsRemoved" data-rid="${e(it.id)}" ${d.gsRemoved?'checked':''}> 하객규모할인 직접 제외</label>
+        <label class="ck force"><input type="checkbox" data-stf="gsForce" data-rid="${e(it.id)}" ${d.gsForce?'checked':''}> 🔑 대표 권한: 기준 인원을 넘어도 하객규모할인 적용</label>
         <div class="pp-st-hint" data-stgs="${e(it.id)}">${stGsHint(it)}</div>
         <label>비고 (정산서에 표시)<textarea rows="2" data-stf="note" data-rid="${e(it.id)}" placeholder="예: 실제 하객 520명으로 초과 추가금 부과">${e(d.note)}</textarea></label>
       </div>
@@ -4335,20 +4375,21 @@ const PartnerPortal = (function(){
     if(act==='stOpen'){ stOpen = stOpen===rid ? null : rid; render(); if(stOpen) stMatch(it); return true; }
     if(act==='stArr'){ stArr[rid] = {loading:true, at:Date.now()}; stRefresh(rid); await stMatch(it, true); stRefresh(rid); return true; }
     if(act==='stArrUse'){ const n = Number(v)||0; await stSave(it, {actualGuests:n, guestsFrom:'arrange'}, `실제 하객 ${n}명으로 정산했어요`); return true; }
+    if(act==='stGsForce'){ const d = stDraftOf(it); if(!(Number(d.gsd)||0)) d.gsd = it.guest.gsSuggest; d.gsForce = true; d.gsRemoved = false; render(); toast('대표 권한으로 하객규모할인을 적용했어요 · [저장]을 눌러 확정해 주세요'); return true; }
     if(act==='stGsApply'){ const d = stDraftOf(it); d.gsd = it.guest.gsSuggest; d.gsRemoved = false; render(); toast('하객규모할인을 넣었어요 · [저장]을 눌러 확정해 주세요'); return true; }
     if(act==='stSave'){ const d = stDraftOf(it), ac = stArr[rid];
-      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, note:d.note,
+      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, guestScaleForce:d.gsForce, note:d.note,
         guestsFrom: (ac && ac.guests!==undefined && d.actual===ac.guests) ? 'arrange' : (d.actual===null ? '' : 'manual')}, `${it.name}님 정산서를 저장했어요`); return true; }
     if(act==='stDone'){ if(!confirm(`${it.name}님 정산을 완료 처리할까요? (최종 정산금액 ${stWon(stCalc(it).final)})`)) return true;
       const d = stDraftOf(it);
-      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, note:d.note, settlementDone:true}, `${it.name}님 정산 완료 처리했어요`); return true; }
+      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, guestScaleForce:d.gsForce, note:d.note, settlementDone:true}, `${it.name}님 정산 완료 처리했어요`); return true; }
     if(act==='stSend'){ stSend(it, v); return true; }
     return false;
   }
   function stInput(t){
     const rid = t.dataset.rid, f = t.dataset.stf, it = stItem(rid); if(!it) return;
     const d = stDraftOf(it);
-    if(f==='note') d.note = t.value; else if(f==='gsRemoved') d.gsRemoved = !!t.checked; else d[f] = stNum(t.value);
+    if(f==='note') d.note = t.value; else if(f==='gsRemoved' || f==='gsForce') d[f] = !!t.checked; else d[f] = stNum(t.value);
     stRefresh(rid);
   }
   const PP_KK = '<svg class="pp-kk-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3C1E1E" d="M12 3.2C6.6 3.2 2.3 6.6 2.3 10.8c0 2.7 1.8 5.1 4.5 6.4l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.4 0 .9.1 1.3.1 5.4 0 9.7-3.4 9.7-7.7S17.4 3.2 12 3.2z"/></svg>';
@@ -4769,7 +4810,10 @@ const PartnerPortal = (function(){
       }catch(err){ if(err && err.name!=='AbortError') toast('공유하지 못했어요. 다시 시도해 주세요'); }
       return;
     }
+    if(act==='mySide'){ const {ev} = workEvent(); if(!ev) return; setMySide(ev, v); toast(`${sideLbl(v)} 담당으로 시작해요 · 모든 보고가 ${sideLbl(v)}만 만들어져요`); render(); return; }
+    if(act==='mySideReset'){ const {ev} = workEvent(); if(!ev) return; if(!confirm('담당 측을 다시 고를까요?')) return; setMySide(ev, ''); render(); return; }
     if(act==='closeSide' && sheet && sheet.mode==='close'){
+      if(sheet.sideLock) return;
       sheet.side = v; const hs = closeHandovers(eventById(sheet.rid)); sheet.recv = hs.map(h=> [h.rel, h.name].filter(Boolean).join(' ')).join(' / ');
       sheet.ck = Object.assign({}, sheet.ck, {amt_groom:false, amt_bride:false}); render(); return;
     }
@@ -4781,7 +4825,7 @@ const PartnerPortal = (function(){
       const m0 = (st.msgs||[]).find(id=> msgById(id));
       if(m0){ openCompose(m0, st.id); return; }
       if(st.photo){ sheet = {mode:'shots', rid: ev.recordId, step: st.id, files:[]}; render(); return; }
-      if(st.photo){ sheet = {mode:'photo', rid: ev.recordId, step: st.id, auto: st.id, text: `[사진] ${fdate(ev.date)} ${ev.venueName||''} ${ev.clientName||''}님 예식 · ${st.title}`}; render(); return; }
+      if(st.photo){ sheet = {mode:'photo', rid: ev.recordId, step: st.id, auto: st.id, text: `[사진] ${fdate(ev.date)} ${ev.venueName||''} ${ev.clientName||''}님 예식${sideTag(ev)} · ${st.title}`}; render(); return; }
       doneStep(ev, st); return;
     }
     if(act==='wtoggle'){
@@ -4799,7 +4843,7 @@ const PartnerPortal = (function(){
     if(act==='photo'){
       const {ev} = workEvent(); if(!ev){ toast('예식 정보를 찾지 못했어요'); return; }
       const st = wf().find(x=> x.id===v);
-      sheet = {mode:'photo', rid: ev.recordId, step: v||'', text: `[사진] ${fdate(ev.date)} ${ev.venueName||''} ${ev.clientName||''}님 예식${st?' · '+st.title:''}`};
+      sheet = {mode:'photo', rid: ev.recordId, step: v||'', text: `[사진] ${fdate(ev.date)} ${ev.venueName||''} ${ev.clientName||''}님 예식${sideTag(ev)}${st?' · '+st.title:''}`};
       render(); return;
     }
     if(act==='photoDel'){ photoFiles.splice(Number(v),1); render(); return; }
