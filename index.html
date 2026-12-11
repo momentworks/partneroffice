@@ -1015,6 +1015,15 @@ body.pp-cam-on{overflow:hidden}
 .pp-sidb.groom{background:#EEF4FC;color:#2E5E8C;} .pp-sidb.bride{background:#FDF0F5;color:#C2577E;}
 .pp-sidb.big{font-size:11.5px;padding:2px 7px;line-height:18px;} .pp-sidb-lbl{font-size:11px;font-weight:700;color:var(--pp-slate,#777);margin-left:2px;}
 .pw-myside small{margin-left:auto;font-size:11px;opacity:.8;}
+.pp-live h4 small{font-weight:500;color:var(--pp-slate,#777);font-size:11px;margin-left:4px;}
+.pp-live-none{font-size:12px;color:var(--pp-slate,#777);margin:0;line-height:1.5;}
+.pp-live-g{display:grid;gap:12px;} @media(min-width:760px){ .pp-live-g.two{grid-template-columns:1fr 1fr;} }
+.pp-live-i{display:flex;flex-direction:column;gap:6px;}
+.pp-live-lb{font-size:12px;} .pp-live-lb.groom{color:#2E5E8C;} .pp-live-lb.bride{color:#C2577E;}
+.pp-live-v{position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:12px;overflow:hidden;}
+.pp-live-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.pp-live-v.none{display:flex;align-items:center;justify-content:center;color:#ddd;font-size:12px;text-align:center;padding:10px;box-sizing:border-box;}
+.pp-live-open{align-self:flex-start;text-decoration:none;}
 /* ===== 대시보드 ===== */
 .pp-ev-list,.pp-ev-detail,.pp-ev-head,.pp-ev-tip,.pp-ev-row,.pp-d-next,.pp-d-today,.pp-d-grid button,.pp-d-day,.pp-d-pay,.pp-d-notices button,.pp-d-quick button,.pp-d-sec{color:var(--pp-ink,#241F22)}
 .pp-ev-detail .pp-meta>div{color:var(--pp-ink,#241F22)}
@@ -1383,6 +1392,28 @@ function buildPartnerView(records, db, code, todayStr){
       groomGuests: Number(r.groomGuests)||0, brideGuests: Number(r.brideGuests)||0,
       settingsSubmitted: !!r.settingsSubmitted || !!((db.referralPay||{})['sfdone:'+r.id]),
       roles: mine.map(function(s){ return s.role||''; }),
+      live: (function(){   // 유튜브 실시간 라이브 (고객 설정 · 양측은 신랑측 / 신부측) — 배정된 파트너가 송출 상태 확인용
+        var cl = (db.referralPay||{})['client:'+recordId] || {}, out = [];
+        var yg = String(cl.youtubeGroom||'').trim(), yb = String(cl.youtubeBride||'').trim(), y1 = String(cl.youtube||'').trim();
+        if(yg) out.push({key:'groom', label:'신랑측', url: yg});
+        if(yb) out.push({key:'bride', label:'신부측', url: yb});
+        if(!out.length && y1) out.push({key:'', label:'', url: y1});
+        return out;
+      })(),
+      halfSide: (function(){   // 한측 계약의 계약 측 — 배정에서 지정 → 운영설정서 「한측 계약 - 계약 측」 → 고객 주계약 측 → 계약자 이름 일치 → 예상 하객
+        if(!/한측/.test(String(r.productType||''))) return '';
+        if(a.halfSide==='groom' || a.halfSide==='bride') return a.halfSide;
+        var rp0 = db.referralPay||{}, hv = '';
+        ((rp0['card:'+recordId]||{}).rows||[]).forEach(function(x){ if(x && (x.key==='contract_half_side' || x.key==='halfside')) hv = String(x.value||''); });
+        if(/신부/.test(hv)) return 'bride'; if(/신랑/.test(hv)) return 'groom';
+        var cl = rp0['client:'+recordId]||{}; if(cl.mainSide==='groom' || cl.mainSide==='bride') return cl.mainSide;
+        var gd = rp0['guide:'+recordId]||{}, cn = String(r.clientName||'').replace(/\s+/g,'');
+        if(cn && String(gd.groomName||'').replace(/\s+/g,'')===cn) return 'groom';
+        if(cn && String(gd.brideName||'').replace(/\s+/g,'')===cn) return 'bride';
+        if(Number(r.groomGuests) && !Number(r.brideGuests)) return 'groom';
+        if(Number(r.brideGuests) && !Number(r.groomGuests)) return 'bride';
+        return '';
+      })(),
       mySide: (function(){ var sd = mine.map(function(s){ return s.side; }).filter(function(x){ return x==='groom' || x==='bride'; })[0]; return sd || ''; })(),   // 통합관리시스템에서 미리 지정한 내 담당 측
       pay: pay,
       payDetail: payDetail,
@@ -2291,7 +2322,7 @@ const PartnerPortal = (function(){
     if(!hasAny) return `<div class="pp-info-empty">${ev.settingsSubmitted? '운영 설정서는 제출됐지만 내용이 아직 연결되지 않았어요. 대표가 설정서를 불러오면 표시돼요.' : '운영 설정서가 제출되면 이곳에 예식 정보가 표시돼요.'}</div>`;
     const val = k=> { const v = o[k]; return (v!==undefined && v!==null && String(v).trim()!=='') ? `<b>${linkPhones(v)}</b>` : '<b class="pp-nil">-</b>'; };
     const dstr = o.date ? fdate(o.date, true) : '-';
-    const pack = o.package || (ev.productType? '축의대 '+ev.productType : '');
+    const pack = o.package ? o.package + (halfOf(ev) && !/신랑|신부/.test(o.package) ? (halfOf(ev)==='groom'?' · 신랑측':' · 신부측') : '') : (ev.productType? '축의대 '+prodTxt(ev) : '');
     const qc = (l,k)=> `<div class="pp-qcell"><span>${l}</span>${val(k)}</div>`;
     const head = `<div class="pp-card-brief">
       <div class="pp-cb-names">${e(o.groom||'신랑')} <i>&amp;</i> ${e(o.bride||'신부')}</div>
@@ -2325,7 +2356,7 @@ const PartnerPortal = (function(){
         ${kv('예식 일시', fdate(ev.date,true)+' '+(ev.weddingTime||''))}
         ${kv('예식장', (ev.venueName||'-')+(ev.hallName? ' · '+ev.hallName:''))}
         ${ev.region? kv('지역', ev.region):''}
-        ${kv('계약 패키지', '축의대 '+(ev.productType||'-'))}
+        ${kv('계약 패키지', '축의대 '+(prodTxt(ev)||'-'))}
         ${kv('예상 하객', '신랑측 '+ev.groomGuests+'명 · 신부측 '+ev.brideGuests+'명')}
       </div></div>
       ${Object.keys(items).length? `<div class="pp-info-sec"><h4>하객 안내사항</h4><div class="pp-info-kv">${INFO_ITEMS.filter(x=> items[x[0]]).map(x=> kv(x[1], items[x[0]])).join('')}</div>
@@ -2360,7 +2391,7 @@ const PartnerPortal = (function(){
           : `<button class="pp-confirmed pp-unconfirm" data-pp="unconfirm" data-rid="${e(ev.recordId)}" title="한 번 더 누르면 확인을 취소할 수 있어요">✓ 배정 확인 완료<small>누르면 취소</small></button>`)
         : `<button class="pp-btn primary" data-pp="confirm" data-rid="${e(ev.recordId)}">배정 확인했어요</button>`) : '';
     return `<article class="pp-card ${cls}">
-      <div class="pp-card-top"><span class="pp-dday">${dLabel(ev.date)}</span>${NEWMAP[ev.recordId]?`<span class="pp-newtag ${NEWMAP[ev.recordId]}">${NEWMAP[ev.recordId]==='new'?'NEW':'변경'}</span>`:''}<span class="pp-date">${fdate(ev.date,true)}</span>${ev.productType?`<span class="pp-prod">${e(ev.productType)}</span>`:''}${!MGR() && sideNeeded(ev) && ev.mySide? sideMark(ev.mySide).replace('pp-sidb','pp-sidb big')+'<span class="pp-sidb-lbl">담당</span>':''}${ev.confirmed?'<span class="pp-ok-badge">확정</span>':''}</div>
+      <div class="pp-card-top"><span class="pp-dday">${dLabel(ev.date)}</span>${NEWMAP[ev.recordId]?`<span class="pp-newtag ${NEWMAP[ev.recordId]}">${NEWMAP[ev.recordId]==='new'?'NEW':'변경'}</span>`:''}<span class="pp-date">${fdate(ev.date,true)}</span>${ev.productType?`<span class="pp-prod">${e(ev.productType)}</span>`:''}${evSide(ev)? sideMark(evSide(ev)).replace('pp-sidb','pp-sidb big')+`<span class="pp-sidb-lbl">${halfOf(ev)?'계약':'담당'}</span>`:''}${ev.confirmed?'<span class="pp-ok-badge">확정</span>':''}</div>
       <div class="pp-venue">${e(ev.venueName||'예식장 미정')}<small>${e(ev.hallName)}</small></div>
       <div class="pp-timeline">
         <div><span>출근</span><b>${e(ev.callTime||'-')}</b></div><i></i>
@@ -2740,6 +2771,10 @@ const PartnerPortal = (function(){
   let workPin = null;   // 파트너가 직접 고른 예식 {rid, auto} — 자동 전환 시점이 오면 풀림
   /* 양측 · 통합 계약: 업무 시작 전 내 담당 측(신랑측 · 신부측) 선택 → 식권 · 마감 등 모든 보고를 그 측만 */
   const MYSIDE_KEY = 'pp_myside_v1';
+  /* 한측 계약: 계약 측(신랑측 · 신부측) — 서버가 배정 지정 · 운영설정서 · 계약자 정보로 판단 */
+  function halfOf(ev){ return ev && /한측/.test(String(ev.productType||'')) && (ev.halfSide==='groom' || ev.halfSide==='bride') ? ev.halfSide : ''; }
+  function prodTxt(ev){ const h = halfOf(ev); return (ev && ev.productType || '') + (h ? (h==='groom' ? ' · 신랑측' : ' · 신부측') : ''); }
+  function evSide(ev){ return halfOf(ev) || (!MGR() && sideNeeded(ev) ? (ev.mySide||'') : ''); }   // 목록 배지: 한측은 계약 측 · 양측/통합은 내 담당 측
   function sideNeeded(ev){ return !!ev && /양측|통합/.test(String(ev.productType||'')); }
   function sideMap(){ try{ return JSON.parse(localStorage.getItem(MYSIDE_KEY)||'{}') || {}; }catch(_){ return {}; } }
   function sideKey(ev){ return ((view && view.member && view.member.id) || '') + ':' + ev.recordId; }
@@ -2853,7 +2888,7 @@ const PartnerPortal = (function(){
         <div><b>${e(ev.venueName)}</b> <small>${e(ev.hallName)}</small></div>
         <div class="pw-times"><span>출근 <b>${e(ev.callTime||'-')}</b></span><span>예식 <b>${e(ev.weddingTime||'-')}</b></span><span>종료 예상 <b>${e(ev.endTime||'-')}</b></span></div>
         ${sideNeeded(ev) && mySide(ev) ? `<div class="pw-myside ${mySide(ev)}">${mySide(ev)==='groom'?'🤵':'👰'} 나는 <b>${sideLbl(mySide(ev))} 담당</b> · 모든 보고를 ${sideLbl(mySide(ev))}만 해요${sidePreset(ev) ? '<small>대표가 미리 지정</small>' : '<button data-pp="mySideReset">변경</button>'}</div>` : ''}
-        <div class="pw-meta">계약자 <b>${e(ev.clientName||'-')}</b> · 축의대 ${e(ev.productType||'-')} · 팀 ${(ev.team||[]).map(t=>`${e(t.name)}${t.phone?` <a href="tel:${e(t.phone)}">📞</a>`:''}`).join(', ')}</div>
+        <div class="pw-meta">계약자 <b>${e(ev.clientName||'-')}</b> · 축의대 ${e(prodTxt(ev)||'-')} · 팀 ${(ev.team||[]).map(t=>`${e(t.name)}${t.phone?` <a href="tel:${e(t.phone)}">📞</a>`:''}`).join(', ')}</div>
         ${ev.note?`<div class="pp-note">📌 ${e(ev.note)}</div>`:''}
       </div>
       ${stepperHTML(ev, steps, curIdx)}
@@ -3058,7 +3093,7 @@ const PartnerPortal = (function(){
   function ticketSides(ev){
     const has = sk=> cardVal(ev,'ticket_adult_'+sk) || cardVal(ev,'ticket_child_'+sk);
     let s = ['groom','bride'].filter(has);
-    if(!s.length){ const half = cardVal(ev,'contract_half_side'); s = (/한측/.test(ev && ev.productType || '') && half) ? [/신부/.test(half)?'bride':'groom'] : ['groom','bride']; }
+    if(!s.length){ const half = cardVal(ev,'contract_half_side'); s = (/한측/.test(ev && ev.productType || '') && half) ? [/신부/.test(half)?'bride':'groom'] : halfOf(ev) ? [halfOf(ev)] : ['groom','bride']; }
     return s;
   }
   function tkPlan(ev, sk, k){ const v = cardVal(ev, `ticket_${k==='a'?'adult':'child'}_${sk}`).replace(/[^0-9]/g,''); return v==='' ? null : Number(v); }
@@ -3150,7 +3185,7 @@ const PartnerPortal = (function(){
   }
   let opChain = Promise.resolve(), offlineNoted = false;
   function typing(){ const a = document.activeElement; return !!(a && root && root.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type!=='checkbox'); }
-  function softRender(){ if(!typing()) render(); }
+  function softRender(){ if(!typing() && !(root && root.querySelector('.pp-live iframe'))) render(); }   // 라이브 재생 중에는 자동 새로고침으로 영상이 끊기지 않게 건너뜀
   /* ---------- 신규 배정 팝업 (닫을 수 있음 · 새 배정이 생기면 다시 표시) ---------- */
   function respHours(){ return Number((view && view.settings && view.settings.responseHours) || 48); }
   function popKey(){ return 'pp_newpop_'+(view && view.member ? view.member.id : ''); }
@@ -3237,7 +3272,7 @@ const PartnerPortal = (function(){
       const d = parseD(ev.date), head = ev.date!==last ? `<div class="pp-mg-day">${fdate(ev.date)} <small>${dLabel(ev.date)}</small></div>` : ''; last = ev.date;
       return head + `<div class="pp-mg-row" data-pp="mgOpen" data-rid="${e(ev.recordId)}">
         <span class="t">${e(ev.weddingTime||'-')}</span>
-        <span class="v"><b>${e(ev.venueName||'예식장 미정')}</b><small>${e(ev.productType||'')} · ${e(ev.clientName||'')}</small></span>
+        <span class="v"><b>${e(ev.venueName||'예식장 미정')}</b><small>${e(prodTxt(ev))} · ${e(ev.clientName||'')}</small></span>
         <span class="m">${(ev.team||[]).map(m=>`<i class="${m.confirmed||m.owner?'ok':''}" style="--c:${e(m.color)}">${e(m.name)}${m.owner?' <small>대표</small>':m.confirmed?' ✓':' ⏳'}</i>`).join('')}${ev.open? `<i class="open">빈 자리 ${ev.open}</i>`:''}</span>
       </div>`;
     }).join('');
@@ -3849,6 +3884,25 @@ const PartnerPortal = (function(){
           ${warn? `<div class="pp-asg-warn">${e(warn)}</div>`:''}</div>`; }).join('')}
       <p class="pp-asg-tip">배정하면 파트너에게 「배정 확인」 요청이 가고, 통합관리시스템과 계약 시트의 파트너 · 인건비 칸에도 반영돼요.</p></div>`;
   }
+  /* 유튜브 실시간 라이브 — 배정된 예식의 송출 화면을 바로 재생해서 확인 */
+  function ytEmbed(url){
+    const u = String(url||'').trim();
+    const m = /(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/.exec(u);
+    if(m) return 'https://www.youtube.com/embed/'+m[1]+'?playsinline=1&rel=0';
+    const c = /\/channel\/(UC[A-Za-z0-9_-]{22})/.exec(u);
+    if(c) return 'https://www.youtube.com/embed/live_stream?channel='+c[1]+'&playsinline=1';
+    return '';
+  }
+  function liveHTML(ev){
+    const L = (ev.live||[]).filter(x=> x && x.url);
+    if(!L.length) return `<div class="pp-ev-sec pp-live"><h4>📺 유튜브 실시간 라이브</h4><p class="pp-live-none">아직 등록된 유튜브 라이브 링크가 없어요 · 통합관리시스템 「고객 전용 페이지」에서 계약별로 등록하면 여기서 바로 재생돼요</p></div>`;
+    return `<div class="pp-ev-sec pp-live"><h4>📺 유튜브 실시간 라이브 <small>송출이 잘 되는지 바로 확인하세요</small></h4>
+      <div class="pp-live-g${L.length>1?' two':''}">${L.map(x=>{ const em = ytEmbed(x.url);
+        return `<div class="pp-live-i">${x.label? `<b class="pp-live-lb ${e(x.key)}">${x.key==='groom'?'🤵':'👰'} ${e(x.label)}</b>`:''}
+          ${em ? `<div class="pp-live-v"><iframe src="${e(em)}" title="유튜브 라이브 ${e(x.label||'')}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+               : `<div class="pp-live-v none">이 링크는 앱 안에서 재생할 수 없어요 · 아래 버튼으로 열어 확인해주세요</div>`}
+          <a class="pp-btn sm pp-live-open" href="${e(x.url)}" target="_blank" rel="noopener">▶ 유튜브에서 열기</a></div>`; }).join('')}</div></div>`;
+  }
   function detailHTML(ev, done){
     const team = (ev.team||[]).length ? `<div class="pp-ev-sec"><h4>👥 함께하는 팀</h4><div class="pp-team">${ev.team.map(m=>`<span class="pp-mate ${m.me?'me':''}"><i style="background:${e(m.color)}"></i>${e(m.name)}${m.me?' (나)':''}${sideNeeded(ev)? sideMark(m.side):''}${m.owner?' <small>대표</small>':((m.me? ev.confirmed : m.confirmed)? '<em class="pp-ok-badge">확정</em>':'')}${m.phone?` <a href="tel:${e(m.phone)}">📞</a>`:''}</span>`).join('')}${MGR() && ev.open? `<span class="pp-mate open">빈 자리 ${ev.open}</span>`:''}</div></div>` : (MGR()? `<div class="pp-ev-sec"><h4>👥 배정 인원</h4><div class="pp-team"><span class="pp-mate open">아직 배정 전 · 빈 자리 ${ev.open||ev.need||'-'}</span></div></div>`:'');
     const n = diffDays(today(), ev.date);
@@ -3870,7 +3924,7 @@ const PartnerPortal = (function(){
       </div>
       <div class="pp-meta">
         <div><span>계약자</span>${e(ev.clientName||'-')}${ev.region?` <small style="color:var(--pp-slate)">· ${e(ev.region)}</small>`:''}</div>
-        <div><span>패키지</span>축의대 ${e(ev.productType||'-')}</div>
+        <div><span>패키지</span>축의대 ${e(prodTxt(ev)||'-')}</div>
         <div><span>예상 하객</span>신랑측 ${ev.groomGuests}명 · 신부측 ${ev.brideGuests}명</div>
         <div><span>운영 설정서</span>${ev.settingsSubmitted?'<b class="ok">제출완료</b>':'<b class="wait">제출 대기</b>'}</div>
         ${MGR()? '' : `<div><span>근무 예상</span>최대 ${hours(ev.minutes)}</div>`}
@@ -3878,6 +3932,7 @@ const PartnerPortal = (function(){
       ${ev.note? `<div class="pp-note">📌 ${e(ev.note)}</div>`:''}
       ${team}
       ${asgHTML(ev)}
+      ${liveHTML(ev)}
       ${contactsHTML(ev)}
       ${ev.info ? infoHTML(ev, true) : infoHTML(ev, false)}
       <div class="pp-card-actions">${acts.join('')}</div>
@@ -3889,7 +3944,7 @@ const PartnerPortal = (function(){
     return `<div class="pp-evi ${open?'open':''} ${n===0&&!done?'today':''}" id="ev-${e(ev.recordId)}">
       <button class="pp-ev-row" data-pp="schx" data-rid="${e(ev.recordId)}" aria-expanded="${open}">
         <span class="pp-ev-date"><b>${pd(d.getMonth()+1)}.${pd(d.getDate())}</b><small class="${dow===0?'sun':dow===6?'sat':''}">${WD[dow]}</small></span>
-        <span class="pp-ev-main"><b>${e(ev.venueName||'예식장 미정')}</b><small>${!allMode && !MGR() && sideNeeded(ev) && ev.mySide ? sideMark(ev.mySide).replace('margin-left','x')+' ' : ''}${done? '' : `<em class="dd">${dLabel(ev.date)}</em> `}출근 ${e(ev.callTime||'-')} · 예식 ${e(ev.weddingTime||'-')}${ev.hallName? ' · '+e(ev.hallName):''}</small></span>
+        <span class="pp-ev-main"><b>${e(ev.venueName||'예식장 미정')}</b><small>${(halfOf(ev) || (!allMode && !MGR() && sideNeeded(ev) && ev.mySide)) ? sideMark(evSide(ev) || ev.mySide)+' ' : ''}${done? '' : `<em class="dd">${dLabel(ev.date)}</em> `}출근 ${e(ev.callTime||'-')} · 예식 ${e(ev.weddingTime||'-')}${ev.hallName? ' · '+e(ev.hallName):''}</small></span>
         ${NEWMAP[ev.recordId]? `<span class="pp-newtag ${NEWMAP[ev.recordId]}">${NEWMAP[ev.recordId]==='new'?'NEW':'변경'}</span>`:''}
         ${statusChip(ev, done)}
         <span class="pp-ev-caret">${open?'▴':'▾'}</span>
@@ -4084,7 +4139,7 @@ const PartnerPortal = (function(){
     const t = today(), up = ctAll().filter(ev=> ev.date>=t).sort((a,b)=> (a.date+(a.weddingTime||'')).localeCompare(b.date+(b.weddingTime||'')));
     const shown = ctListAll ? up : up.slice(0, 12);
     return `<div class="pp-ct-sub">📋 현재 계약 <small>예정 ${up.length}건</small></div>
-      <div class="pp-ct-list">${shown.map(ev=> `<button class="pp-ct-row${ev.date===ctForm.date?' sel':''}" data-pp="ctDay" data-v="${e(ev.date)}"><span class="d">${e(ctDay(ev.date))}<small>${e(ev.weddingTime||'')}</small></span><span class="v">${e(ev.venueName)} ${e(ev.hallName||'')}<small>${e(ev.productType||'')} · ${e(ev.clientName||'')}</small></span><span class="o ${ev.open?'bad':''}">${ev.open? '빈 자리 '+ev.open : '배정 완료'}</span></button>`).join('') || '<div class="pp-ct-hint">예정된 계약이 없어요</div>'}</div>
+      <div class="pp-ct-list">${shown.map(ev=> `<button class="pp-ct-row${ev.date===ctForm.date?' sel':''}" data-pp="ctDay" data-v="${e(ev.date)}"><span class="d">${e(ctDay(ev.date))}<small>${e(ev.weddingTime||'')}</small></span><span class="v">${e(ev.venueName)} ${e(ev.hallName||'')}<small>${e(prodTxt(ev))} · ${e(ev.clientName||'')}</small></span><span class="o ${ev.open?'bad':''}">${ev.open? '빈 자리 '+ev.open : '배정 완료'}</span></button>`).join('') || '<div class="pp-ct-hint">예정된 계약이 없어요</div>'}</div>
       ${up.length>12? `<button class="pp-btn sm pp-st-more" data-pp="ctListAll">${ctListAll?'접기':'전체 '+up.length+'건 보기'}</button>`:''}`;
   }
   function ctMessage(){
@@ -4462,7 +4517,7 @@ const PartnerPortal = (function(){
   function dayCard(ev){
     const rid = ev.recordId, open = dayOpen===rid, r = dayData[rid], sent = daySent(rid);
     const head = `<button class="pp-day-head" data-pp="dayOpen" data-rid="${rid}"><span class="pp-day-time">${e(ev.weddingTime||'--:--')}</span>
-      <span class="pp-day-tt"><b>${e((r && r.couple) || ev.clientName || '')}</b><small>${e(ev.venueName||'')}${ev.hallName? ' · '+e(ev.hallName):''} · ${e(ev.productType||'')}</small></span>
+      <span class="pp-day-tt"><b>${e((r && r.couple) || ev.clientName || '')}</b><small>${e(ev.venueName||'')}${ev.hallName? ' · '+e(ev.hallName):''} · ${e(prodTxt(ev))}</small></span>
       <span class="pp-day-prog">${Object.keys(sent).length? `✓ ${Object.keys(sent).length}`:''}</span><span class="pp-day-arr">${open?'▲':'▼'}</span></button>`;
     if(!open) return `<div class="pp-day-card">${head}</div>`;
     let body = '';
